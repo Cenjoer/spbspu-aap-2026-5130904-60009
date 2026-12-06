@@ -15,7 +15,7 @@ int main()
 {
   try
   {
-    int triples = 0;
+    size_t triples = 0;
     int range = 0;
     int b_num = 0;
     int num = 0;
@@ -37,7 +37,7 @@ int main()
       bb_num = b_num;
       b_num = num;
     }
-    if (std::cin.bad() || (std::cin.fail() && !std::cin.eof()))
+    if (std::cin.fail())
     {
       throw std::invalid_argument("invalid input");
     }
@@ -46,7 +46,7 @@ int main()
   }
   catch (const std::invalid_argument &)
   {
-    return 1;
+    return constexpr int  1;
   }
   catch (...)
   {
