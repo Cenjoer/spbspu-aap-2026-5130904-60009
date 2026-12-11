@@ -1,6 +1,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <cstddef>
+#include <limits>
 
 constexpr int EXIT_OK = 0;
 constexpr int EXIT_INVALID_INPUT = 1;
