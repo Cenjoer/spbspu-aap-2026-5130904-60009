@@ -35,7 +35,7 @@ int main()
       }
       if ((num > 0 && b_num < 0) || (num < 0 && b_num > 0))
       {
-        if (range == std::numeric_limits<int>::max())
+        if (range == std::numeric_limits< int >::max())
         {
           throw std::overflow_error("range counter overflow");
         }
@@ -68,5 +68,3 @@ int main()
     return EXIT_OVEREXC;
   }
 }
-
-
