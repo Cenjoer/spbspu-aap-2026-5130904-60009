@@ -78,7 +78,14 @@ void spiralProcess(long long* matrix, bool* visited, long long R, long long C, l
 		dec++;
 	}
 }
-
+bool readMatrix(std::ifstream& fin, long long* matrix, long long total) {
+    if (total <= 0) return true;
+    if (matrix == nullptr) return false;
+    for (long long i = 0; i < total; i++) {
+        if (!(fin >> matrix[i])) return false;
+    }
+    return true;
+}
 int main(int argc, char* argv[]) {
   if (argc != 4) {
     return 1;
