@@ -4,10 +4,7 @@
 #include <cstdlib>
 #include <stdexcept>
 
-// [SHR-SYM] Записывает в dst латинские буквы (в нижнем регистре),
-// отсутствующие в src, в порядке возрастания ASCII-кодов.
-// Регистр не различается. dst должен вмещать не менее 27 байт.
-// Возвращает длину результата.
+// [SHR-SYM] 
 size_t shr_sym(const char* src, char* dst) noexcept {
     char present[26] = {0};
     for (size_t i = 0; src[i] != '\0'; ++i) {
@@ -26,7 +23,7 @@ size_t shr_sym(const char* src, char* dst) noexcept {
     return n;
 }
 
-// [REP-DGT] Возвращает 1, если в src есть повторяющиеся цифры, иначе 0.
+// [REP-DGT] 
 int rep_dgt(const char* src) noexcept {
     int seen[10] = {0};
     for (size_t i = 0; src[i] != '\0'; ++i) {
@@ -54,9 +51,9 @@ int main() {
 
         int c;
         while ((c = std::getchar()) != '\n' && c != EOF) {
-            if (len + 1 >= cap) {                 // место под символ и '\0'
+            if (len + 1 >= cap) {                 
                 char* tmp = static_cast<char*>(std::realloc(in, cap * 2));
-                if (!tmp) {                       // in остаётся валидным
+                if (!tmp) {                       
                     throw std::runtime_error("cannot allocate memory");
                 }
                 in = tmp;
