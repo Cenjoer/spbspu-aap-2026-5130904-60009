@@ -2,10 +2,13 @@
 #include <cmath>
 #include <stdexcept>
 
-Ellipse::Ellipse(point_t pos, double a, double b) : a_(a), b_(b), pos_(pos)
+Ellipse::Ellipse(point_t pos, double a, double b):
+  a_(a),
+  b_(b),
+  pos_(pos)
 {
-  if (!std::isfinite(a_) || !std::isfinite(b_) || a_ <= 0.0 || b_ <= 0.0 || !std::isfinite(pos_.x) ||
-      !std::isfinite(pos_.y))
+  if (!std::isfinite(a_) || !std::isfinite(b_) || a_ <= 0.0 || b_ <= 0.0 || !std::isfinite(pos_.x)
+      || !std::isfinite(pos_.y))
   {
     throw std::invalid_argument("Invalid ellipse parameters");
   }

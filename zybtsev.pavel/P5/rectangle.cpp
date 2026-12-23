@@ -2,10 +2,13 @@
 #include <cmath>
 #include <stdexcept>
 
-Rectangle::Rectangle(point_t pos, double width, double height) : width_(width), height_(height), pos_(pos)
+Rectangle::Rectangle(point_t pos, double width, double height):
+  width_(width),
+  height_(height),
+  pos_(pos)
 {
-  if (!std::isfinite(width_) || !std::isfinite(height_) || width_ <= 0.0 || height_ <= 0.0 || !std::isfinite(pos_.x) ||
-      !std::isfinite(pos_.y))
+  if (!std::isfinite(width_) || !std::isfinite(height_) || width_ <= 0.0 || height_ <= 0.0 || !std::isfinite(pos_.x)
+      || !std::isfinite(pos_.y))
   {
     throw std::invalid_argument("Invalid rectangle parametrs");
   }
