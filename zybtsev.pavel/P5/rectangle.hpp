@@ -3,19 +3,19 @@
 
 #include "shape.hpp"
 
-class Rectangle : public Shape
-{
+class Rectangle : public Shape {
 public:
   Rectangle(point_t pos, double width, double height);
   double getArea() const override;
   rectangle_t getFrameRect() const override;
   void move(point_t pos) override;
-  void move(double dx,double dy) override;
+  void move(double dx, double dy) override;
   void scale(double factor) override;
- private:
+
+private:
   double width_;
   double hieght_;
   point_t pos_;
- };
+};
 
 #endif
