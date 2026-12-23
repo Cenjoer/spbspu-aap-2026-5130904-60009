@@ -10,7 +10,7 @@ Rectangle::Rectangle(point_t pos, double width, double height)
   }
 }
 
-double Rectangle::getArea() const { return width_ * height_0; }
+double Rectangle::getArea() const { return width_ * height_; }
 
 rectangle_t Rectangle::getFrameRect() const { return {width_, height_, pos_}; }
 
@@ -21,7 +21,7 @@ void Rectangle::move(double dx, double dy) {
 
 void Rectangle::scale(double factor) {
   if (!std::isfinite(factor) || factor <= 0.0 ||
-      !std::isfinite(width * factor) || !std::isfinite(height * factor)) {
+      !std::isfinite(width_ * factor) || !std::isfinite(height_ * factor)) {
     throw std::invalid_argument("Invalid scale factor");
   }
 
