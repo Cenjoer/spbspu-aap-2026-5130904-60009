@@ -14,7 +14,7 @@ public:
 
 private:
   double width_;
-  double hieght_;
+  double height_;
   point_t pos_;
 };
 
