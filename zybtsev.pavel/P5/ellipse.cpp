@@ -22,7 +22,9 @@ double Ellipse::getArea() const
 
 rectangle_t Ellipse::getFrameRect() const
 {
-  return {2.0 * a_, 2.0 * b_, pos_};
+  const double width = 2.0 * a_;
+  const double height = 2.0 * b_;
+  return {width, height, pos_};
 }
 
 void Ellipse::move(point_t pos)

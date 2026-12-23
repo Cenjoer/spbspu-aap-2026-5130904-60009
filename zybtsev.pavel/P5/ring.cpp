@@ -2,13 +2,13 @@
 #include <cmath>
 #include <stdexcept>
 
-Ring::Ring(point_t pos, double outerRadius, double innerRadius):
-  outerRadius_(outerRadius),
-  innerRadius_(innerRadius),
+Ring::Ring(point_t pos, double outer_radius, double inner_radius):
+  outer_radius_(outer_radius),
+  inner_radius_(inner_radius),
   pos_(pos)
 {
-  if (!std::isfinite(outerRadius_) || !std::isfinite(innerRadius_) || outerRadius_ <= 0.0 || innerRadius_ <= 0.0
-      || innerRadius_ >= outerRadius_ || !std::isfinite(pos_.x) || !std::isfinite(pos_.y))
+  if (!std::isfinite(outer_radius_) || !std::isfinite(inner_radius_) || outer_radius_ <= 0.0 || inner_radius_ <= 0.0
+      || inner_radius_ >= outer_radius_ || !std::isfinite(pos_.x) || !std::isfinite(pos_.y))
   {
     throw std::invalid_argument("Invalid ring parameters");
   }
@@ -17,12 +17,12 @@ Ring::Ring(point_t pos, double outerRadius, double innerRadius):
 double Ring::getArea() const
 {
   const double pi = std::acos(-1.0);
-  return pi * (outerRadius_ * outerRadius_ - innerRadius_ * innerRadius_);
+  return pi * (outer_radius_ * outer_radius_ - inner_radius_ * inner_radius_);
 }
 
 rectangle_t Ring::getFrameRect() const
 {
-  const double diameter = 2.0 * outerRadius_;
+  const double diameter = 2.0 * outer_radius_;
   return {diameter, diameter, pos_};
 }
 
@@ -39,12 +39,12 @@ void Ring::move(double dx, double dy)
 
 void Ring::scale(double factor)
 {
-  if (!std::isfinite(factor) || factor <= 0.0 || !std::isfinite(outerRadius_ * factor)
-      || !std::isfinite(innerRadius_ * factor))
+  if (!std::isfinite(factor) || factor <= 0.0 || !std::isfinite(outer_radius_ * factor)
+      || !std::isfinite(inner_radius_ * factor))
   {
     throw std::invalid_argument("Invalid scale factor");
   }
 
-  outerRadius_ *= factor;
-  innerRadius_ *= factor;
+  outer_radius_ *= factor;
+  inner_radius_ *= factor;
 }
