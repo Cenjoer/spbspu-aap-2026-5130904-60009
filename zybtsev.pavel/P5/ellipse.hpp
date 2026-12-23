@@ -2,7 +2,8 @@
 #define ELLIPSE_HPP
 #include "shape.hpp"
 
-class Ellipse : public Shape {
+class Ellipse : public Shape
+{
 public:
   Ellipse(point_t pos, double a, double b);
   double getArea() const override;

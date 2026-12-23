@@ -2,7 +2,8 @@
 #define RING_HPP
 #include "shape.hpp"
 
-class Ring : public Shape {
+class Ring : public Shape
+{
 public:
   Ring(point_t pos, double outerRadius, double innerRadius);
   double getArea() const override;
