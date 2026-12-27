@@ -17,12 +17,9 @@ namespace zybtsev
       return false;
     }
 
-    const long long lhs =
-      static_cast< long long >(a) * a +
-      static_cast< long long >(b) * b;
+    const long long lhs = static_cast< long long >(a) * a + static_cast< long long >(b) * b;
 
-    const long long rhs =
-      static_cast< long long >(c) * c;
+    const long long rhs = static_cast< long long >(c) * c;
 
     return lhs == rhs;
   }
@@ -47,8 +44,7 @@ int main()
         break;
       }
 
-      if ((num > 0 && b_num < 0) ||
-          (num < 0 && b_num > 0))
+      if ((num > 0 && b_num < 0) || (num < 0 && b_num > 0))
       {
         if (range == std::numeric_limits< int >::max())
         {
