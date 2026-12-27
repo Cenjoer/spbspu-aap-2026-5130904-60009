@@ -8,16 +8,26 @@ constexpr int EXIT_INVALID_INPUT = 1;
 constexpr int EXIT_OVERFLOW = 2;
 constexpr int EXIT_OVEREXC = 3;
 
-bool isPythagorian(int a, int b, int c)
+namespace zybtsev
 {
-  if (a <= 0 || b <= 0 || c <= 0)
+  bool isPythagorian(int a, int b, int c)
   {
-    return 0;
+    if (a <= 0 || b <= 0 || c <= 0)
+    {
+      return false;
+    }
+
+    const long long lhs =
+      static_cast<long long>(a) * a +
+      static_cast<long long>(b) * b;
+
+    const long long rhs =
+      static_cast<long long>(c) * c;
+
+    return lhs == rhs;
   }
-  const int lhs = a * a + b * b;
-  const int rhs = c * c;
-  return lhs == rhs;
 }
+
 int main()
 {
   try
@@ -29,25 +39,28 @@ int main()
     int bb_num = 0;
 
     bool overflow = false;
-    
+
     while (std::cin >> num)
     {
       if (num == 0)
       {
         break;
       }
-      if ((num > 0 && b_num < 0) || (num < 0 && b_num > 0))
+
+      if ((num > 0 && b_num < 0) ||
+          (num < 0 && b_num > 0))
       {
-        if (range == std::numeric_limits< int >::max())
+        if (range == std::numeric_limits<int>::max())
         {
           overflow = true;
         }
         else
         {
-          range = range + 1;
+          range++;
         }
       }
-      if (isPythagorian(bb_num, b_num, num))
+
+      if (zybtsev::isPythagorian(bb_num, b_num, num))
       {
         if (triples == std::numeric_limits<size_t>::max())
         {
@@ -58,18 +71,23 @@ int main()
           triples++;
         }
       }
+
       bb_num = b_num;
       b_num = num;
     }
-    if (std::cin.fail())
+
+    if (std::cin.fail() && !std::cin.eof())
     {
       throw std::invalid_argument("invalid input");
     }
+
     std::cout << range << " " << triples << std::endl;
-    if(overflow)
+
+    if (overflow)
     {
       return EXIT_OVERFLOW;
     }
+
     return EXIT_OK;
   }
   catch (const std::invalid_argument &)
