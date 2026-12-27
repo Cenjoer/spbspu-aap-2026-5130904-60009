@@ -27,6 +27,9 @@ int main()
     int b_num = 0;
     int num = 0;
     int bb_num = 0;
+
+    bool overflow = false;
+    
     while (std::cin >> num)
     {
       if (num == 0)
@@ -37,13 +40,23 @@ int main()
       {
         if (range == std::numeric_limits< int >::max())
         {
-          throw std::overflow_error("range counter overflow");
+          overflow = true;
         }
-        range = range + 1;
+        else
+        {
+          range = range + 1;
+        }
       }
       if (isPythagorian(bb_num, b_num, num))
       {
-        triples++;
+        if (triples == std::numeric_limits<size_t>::max())
+        {
+          overflow = true;
+        }
+        else
+        {
+          triples++;
+        }
       }
       bb_num = b_num;
       b_num = num;
@@ -53,15 +66,15 @@ int main()
       throw std::invalid_argument("invalid input");
     }
     std::cout << range << " " << triples << std::endl;
+    if(overflow)
+    {
+      return EXIT_OVERFLOW;
+    }
     return EXIT_OK;
   }
   catch (const std::invalid_argument &)
   {
     return EXIT_INVALID_INPUT;
-  }
-  catch (const std::overflow_error &)
-  {
-    return EXIT_OVERFLOW;
   }
   catch (...)
   {
