@@ -122,7 +122,7 @@ int main(int argc, char* argv[])
     {
       return zybtsev::exit_invalid_input;
     }
-    const char* num_str = argv[1];
+    const char* const num_str = argv[1];
     if (std::strcmp(num_str, "1") != 0 && std::strcmp(num_str, "2") != 0)
     {
       return zybtsev::exit_invalid_input;
