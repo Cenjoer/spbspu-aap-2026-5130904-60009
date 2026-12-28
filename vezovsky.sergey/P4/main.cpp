@@ -5,6 +5,13 @@
 
 namespace vezovsky
 {
+  constexpr int success = 0;
+  constexpr int failure = 1;
+  constexpr int memory_error = 1;
+  constexpr int empty_input = 2;
+  constexpr char memory_message[] = "Error: not enough memory\n";
+  constexpr char empty_input_message[] = "Error: empty input\n";
+
   const std::size_t start_size = 32;
   const std::size_t letters = 26;
   const char second[] = "abc";
@@ -20,11 +27,11 @@ char* vezovsky::readLine(std::istream& in, int& error)
 {
   std::size_t size = start_size;
   std::size_t len = 0;
-  error = 0;
+  error = success;
   char* str = static_cast< char* >(std::malloc(size));
   if (str == nullptr)
   {
-    error = 1;
+    error = memory_error;
     return nullptr;
   }
 
@@ -33,12 +40,12 @@ char* vezovsky::readLine(std::istream& in, int& error)
   {
     if (len + 1 == size)
     {
-      const std::size_t newSize = size * 2;
-      char* const bigger = static_cast< char* >(std::malloc(newSize));
+      const std::size_t new_size = size * 2;
+      char* const bigger = static_cast< char* >(std::malloc(new_size));
       if (bigger == nullptr)
       {
         std::free(str);
-        error = 1;
+        error = memory_error;
         return nullptr;
       }
       for (std::size_t i = 0; i < len; i++)
@@ -47,7 +54,7 @@ char* vezovsky::readLine(std::istream& in, int& error)
       }
       std::free(str);
       str = bigger;
-      size = newSize;
+      size = new_size;
     }
     str[len] = c;
     len++;
@@ -56,7 +63,7 @@ char* vezovsky::readLine(std::istream& in, int& error)
   if (len == 0 && in.eof())
   {
     std::free(str);
-    error = 2;
+    error = empty_input;
     return nullptr;
   }
   str[len] = '\0';
@@ -127,30 +134,30 @@ char* vezovsky::missingLetters(char* res, const char* s) noexcept
 
 int vezovsky::runLab()
 {
-  int error = 0;
+  int error = success;
   char* const line = readLine(std::cin, error);
   if (line == nullptr)
   {
-    if (error == 1)
+    if (error == memory_error)
     {
-      std::cerr << "Error: not enough memory\n";
+      std::cerr << memory_message;
     }
     else
     {
-      std::cerr << "Error: empty input\n";
+      std::cerr << empty_input_message;
     }
-    return 1;
+    return failure;
   }
 
   char* const first = static_cast< char* >(std::malloc(strLen(line) + 1));
   char* const last = static_cast< char* >(std::malloc(letters + 1));
   if (first == nullptr || last == nullptr)
   {
-    std::cerr << "Error: not enough memory\n";
+    std::cerr << memory_message;
     std::free(first);
     std::free(last);
     std::free(line);
-    return 1;
+    return failure;
   }
 
   excludeChars(first, line, second);
@@ -160,7 +167,7 @@ int vezovsky::runLab()
   std::free(first);
   std::free(last);
   std::free(line);
-  return 0;
+  return success;
 }
 
 int main()
