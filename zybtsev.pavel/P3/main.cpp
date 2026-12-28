@@ -1,8 +1,9 @@
 #include <iostream>
 #include <fstream>
-#include <cstring>
 #include <limits>
 #include <stdexcept>
+#include <cstddef>
+#include <memory>
 
 namespace zybtsev
 {
@@ -11,27 +12,34 @@ namespace zybtsev
   constexpr int exit_overflow = 2;
   constexpr int exit_overexc = 3;
 
-  const long long max_matrix_size = 10000000LL;
-  const long long stack_size = 10000LL;
+  constexpr int expected_argc = 4;
+  constexpr int stack_mode = 1;
+  constexpr int heap_mode = 2;
 
-  long long minAntiDiagonalSum(const long long* a, long long rows, long long cols)
+  constexpr size_t max_matrix_size = 10000000;
+  constexpr size_t stack_size = 10000;
+
+  long long min_anti_diagonal_sum(const long long* a, size_t rows, size_t cols)
   {
     if (rows == 0 || cols == 0)
     {
       return 0;
     }
     long long best = std::numeric_limits< long long >::max();
-    for (long long s = 0; s <= rows + cols - 2; s++)
+    for (size_t s = 0; s <= rows + cols - 2; s++)
     {
       long long sum = 0;
       bool has = false;
-      for (long long i = 0; i < rows; i++)
+      for (size_t i = 0; i < rows; i++)
       {
-        const long long j = s - i;
-        if (j >= 0 && j < cols)
+        if (s >= i)
         {
-          sum += a[i * cols + j];
-          has = true;
+          const size_t j = s - i;
+          if (j < cols)
+          {
+            sum += a[i * cols + j];
+            has = true;
+          }
         }
       }
       if (has && sum < best)
@@ -42,43 +50,48 @@ namespace zybtsev
     return best == std::numeric_limits< long long >::max() ? 0 : best;
   }
 
-  void spiralProcess(long long* matrix, bool* visited, long long rows, long long cols, long long total)
+  void spiral_process(long long* matrix, bool* visited, size_t rows, size_t cols, size_t total)
   {
     if (total <= 0)
     {
       return;
     }
-    for (long long i = 0; i < total; i++)
+    for (size_t i = 0; i < total; i++)
     {
       visited[i] = false;
     }
     const int dr[4] = {-1, 0, 1, 0};
     const int dc[4] = {0, 1, 0, -1};
-    long long r = rows - 1, c = 0;
+    size_t r = rows - 1, c = 0;
     int dir = 0;
     matrix[r * cols + c] -= 1;
     visited[r * cols + c] = true;
-    long long count = 1, dec = 2;
+    size_t count = 1;
+    long long dec = 2;
     while (count < total)
     {
-      long long nr = r + dr[dir];
-      long long nc = c + dc[dir];
+      const long long nr = static_cast< long long >(r) + dr[dir];
+      const long long nc = static_cast< long long >(c) + dc[dir];
       bool moved = false;
-      if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && !visited[nr * cols + nc])
+      if (nr >= 0 && static_cast< size_t >(nr) < rows &&
+          nc >= 0 && static_cast< size_t >(nc) < cols &&
+          !visited[static_cast< size_t >(nr) * cols + static_cast< size_t >(nc)])
       {
-        r = nr;
-        c = nc;
+        r = static_cast< size_t >(nr);
+        c = static_cast< size_t >(nc);
         moved = true;
       }
       else
       {
         dir = (dir + 1) % 4;
-        nr = r + dr[dir];
-        nc = c + dc[dir];
-        if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && !visited[nr * cols + nc])
+        const long long next_r = static_cast< long long >(r) + dr[dir];
+        const long long next_c = static_cast< long long >(c) + dc[dir];
+        if (next_r >= 0 && static_cast< size_t >(next_r) < rows &&
+            next_c >= 0 && static_cast< size_t >(next_c) < cols &&
+            !visited[static_cast< size_t >(next_r) * cols + static_cast< size_t >(next_c)])
         {
-          r = nr;
-          c = nc;
+          r = static_cast< size_t >(next_r);
+          c = static_cast< size_t >(next_c);
           moved = true;
         }
       }
@@ -93,7 +106,7 @@ namespace zybtsev
     }
   }
 
-  bool readMatrix(std::ifstream& fin, long long* matrix, long long total)
+  bool read_matrix(std::ifstream& fin, long long* matrix, size_t total)
   {
     if (total <= 0)
     {
@@ -103,7 +116,7 @@ namespace zybtsev
     {
       return false;
     }
-    for (long long i = 0; i < total; i++)
+    for (size_t i = 0; i < total; i++)
     {
       if (!(fin >> matrix[i]))
       {
@@ -118,7 +131,7 @@ int main(int argc, char* argv[])
 {
   try
   {
-    if (argc != 4)
+    if (argc != zybtsev::expected_argc)
     {
       return zybtsev::exit_invalid_input;
     }
@@ -133,75 +146,72 @@ int main(int argc, char* argv[])
     {
       return zybtsev::exit_invalid_input;
     }
-    long long rows = 0, cols = 0;
-    if (!(fin >> rows >> cols))
+    long long input_rows = 0, input_cols = 0;
+    if (!(fin >> input_rows >> input_cols))
     {
       return zybtsev::exit_invalid_input;
     }
-    if (rows < 0 || cols < 0)
+    if (input_rows < 0 || input_cols < 0)
     {
       return zybtsev::exit_invalid_input;
     }
-    if (rows > 0 && cols > zybtsev::max_matrix_size / rows)
+    if (static_cast< size_t >(input_rows) > 0 &&
+        static_cast< size_t >(input_cols) >
+        zybtsev::max_matrix_size / static_cast< size_t >(input_rows))
     {
       return zybtsev::exit_overflow;
     }
-    const long long total = rows * cols;
-    if (num == 1 && total > zybtsev::stack_size)
+    const size_t rows = static_cast< size_t >(input_rows);
+    const size_t cols = static_cast< size_t >(input_cols);
+    const size_t total = rows * cols;
+    if (num == zybtsev::stack_mode && total > zybtsev::stack_size)
     {
       return zybtsev::exit_overflow;
     }
-    long long stack_matrix[zybtsev::stack_size];
-    bool stack_visited[zybtsev::stack_size];
-    long long* matrix = nullptr;
-    bool* visited = nullptr;
-    if (num == 1)
+
+    auto process = [&](long long* matrix, bool* visited)
     {
-      matrix = stack_matrix;
-      visited = stack_visited;
-    }
-    else
-    {
-      const long long n = (total > 0) ? total : 1;
-      matrix = new long long[n];
-      visited = new bool[n];
-    }
-    if (!zybtsev::readMatrix(fin, matrix, total))
-    {
-      if (num == 2)
+      if (!zybtsev::read_matrix(fin, matrix, total))
       {
-        delete[] matrix;
-        delete[] visited;
+        return zybtsev::exit_invalid_input;
       }
-      return zybtsev::exit_invalid_input;
-    }
-    const long long min_sum = zybtsev::minAntiDiagonalSum(matrix, rows, cols);
-    zybtsev::spiralProcess(matrix, visited, rows, cols, total);
-    std::ofstream fout(argv[3]);
-    if (!fout)
-    {
-      if (num == 2)
+      const long long min_sum = zybtsev::min_anti_diagonal_sum(matrix, rows, cols);
+      zybtsev::spiral_process(matrix, visited, rows, cols, total);
+      std::ofstream fout(argv[3]);
+      if (!fout)
       {
-        delete[] matrix;
-        delete[] visited;
+        return zybtsev::exit_invalid_input;
       }
-      return zybtsev::exit_invalid_input;
-    }
-    fout << rows << " " << cols;
-    for (long long i = 0; i < total; i++)
+      fout << rows << " " << cols;
+      for (size_t i = 0; i < total; i++)
+      {
+        fout << " " << matrix[i];
+      }
+      fout << "\n";
+      fout << min_sum << "\n";
+      if (!fout)
+      {
+        return zybtsev::exit_invalid_input;
+      }
+      return zybtsev::exit_ok;
+    };
+
+    if (num == zybtsev::stack_mode)
     {
-      fout << " " << matrix[i];
+      long long stack_matrix[zybtsev::stack_size];
+      bool stack_visited[zybtsev::stack_size];
+      return process(stack_matrix, stack_visited);
     }
-    fout << "\n";
-    fout << min_sum << "\n";
-    if (num == 2)
+    else if (num == zybtsev::heap_mode)
     {
-      delete[] matrix;
-      delete[] visited;
+      const size_t n = (total > 0) ? total : 1;
+      std::unique_ptr< long long[] > matrix(new long long[n]);
+      std::unique_ptr< bool[] > visited(new bool[n]);
+      return process(matrix.get(), visited.get());
     }
-    return zybtsev::exit_ok;
+    return zybtsev::exit_invalid_input;
   }
-  catch (const std::bad_alloc&)
+  catch (const std::bad_alloc &)
   {
     return zybtsev::exit_overflow;
   }
