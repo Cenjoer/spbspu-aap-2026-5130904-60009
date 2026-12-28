@@ -2,23 +2,23 @@
 #include <iostream>
 
 namespace pozdnov {
-bool isPythagoreanTriple(int a, int b, int c)
-{
-  if (a <= 0 || b <= 0 || c <= 0) {
-    return false;
+  bool isPythagoreanTriple(int a, int b, int c)
+  {
+    if (a <= 0 || b <= 0 || c <= 0) {
+      return false;
+    }
+
+    const unsigned long long x = a;
+    const unsigned long long y = b;
+    const unsigned long long z = c;
+
+    return x * x + y * y == z * z;
   }
 
-  const unsigned long long x = a;
-  const unsigned long long y = b;
-  const unsigned long long z = c;
-
-  return x * x + y * y == z * z;
-}
-
-bool isSignChange(int prev, int cur)
-{
-  return (prev < 0) != (cur < 0);
-}
+  bool isSignChange(int prev, int cur)
+  {
+    return (prev < 0) != (cur < 0);
+  }
 }
 
 int main()
