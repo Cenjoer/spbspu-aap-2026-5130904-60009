@@ -73,8 +73,21 @@ antonov::CompositeShape &antonov::CompositeShape::operator=(const CompositeShape
   {
     return *this;
   }
+
   CompositeShape copy(other);
-  return *this = std::move(copy);
+
+  clear();
+  delete[] shapes_;
+
+  shapes_ = copy.shapes_;
+  size_ = copy.size_;
+  capacity_ = copy.capacity_;
+
+  copy.shapes_ = nullptr;
+  copy.size_ = 0;
+  copy.capacity_ = 0;
+
+  return *this;
 }
 
 antonov::CompositeShape &antonov::CompositeShape::operator=(CompositeShape &&other) noexcept
