@@ -2,12 +2,12 @@
 #include <exception>
 #include <iostream>
 
-#include <base-types.hpp>
-#include <demo.hpp>
-#include <diamond.hpp>
-#include <rectangle.hpp>
-#include <regular.hpp>
-#include <shape.hpp>
+#include "../common/base-types.hpp"
+#include "../common/demo.hpp"
+#include "../common/diamond.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/regular.hpp"
+#include "../common/shape.hpp"
 
 int main()
 {
