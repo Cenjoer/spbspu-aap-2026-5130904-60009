@@ -1,22 +1,22 @@
 #include <cctype>
 #include <cstddef>
-#include <cstdint>
+#include <exception>
 #include <iostream>
-#include <new>
+#include <limits>
 
-char *cmnSym(char *dest, const char *s1, const char *s2) noexcept;
+namespace sokolova {
+  char *cmnSym(char *dest, const char *s1, const char *s2) noexcept;
+  char *latTwo(char *dest, const char *s1, const char *s2) noexcept;
 
-constexpr std::size_t LAT_TWO_BUF = 27;
-
-char *latTwo(char *dest, const char *s1, const char *s2) noexcept;
-
-namespace {
+  constexpr int success = 0;
+  constexpr int failure = 1;
+  constexpr std::size_t LAT_TWO_BUF = 27;
   constexpr std::size_t INITIAL_CAPACITY = 16;
   constexpr std::size_t DOUBLE_CAPACITY = 2;
   const char *const SECOND_CMN = "abc_ef";
   const char *const SECOND_LAT = "def_ghk";
 
-  std::size_t stringLength(const char *s) noexcept
+  static std::size_t stringLength(const char *s) noexcept
   {
     std::size_t len = 0;
 
@@ -27,7 +27,7 @@ namespace {
     return len;
   }
 
-  bool containsChar(const char *s, char c) noexcept
+  static bool containsChar(const char *s, char c) noexcept
   {
     for (const char *i = s; *i; ++i) {
       if (*i == c) {
@@ -38,7 +38,7 @@ namespace {
     return false;
   }
 
-  char *readLine(std::istream &in)
+  static char *readLine(std::istream &in)
   {
     std::size_t cap = INITIAL_CAPACITY;
     std::size_t len = 0;
@@ -46,7 +46,7 @@ namespace {
 
     try {
       buf = new char[cap];
-    } catch (const std::bad_alloc &) {
+    } catch (const std::exception &) {
       return nullptr;
     }
 
@@ -54,7 +54,7 @@ namespace {
 
     while (in.get(c) && c != '\n') {
       if (len + 1 == cap) {
-        if (cap > SIZE_MAX / DOUBLE_CAPACITY) {
+        if (cap > std::numeric_limits< std::size_t >::max() / DOUBLE_CAPACITY) {
           delete[] buf;
           return nullptr;
         }
@@ -64,7 +64,7 @@ namespace {
 
         try {
           nb = new char[ncap];
-        } catch (const std::bad_alloc &) {
+        } catch (const std::exception &) {
           delete[] buf;
           return nullptr;
         }
@@ -81,7 +81,7 @@ namespace {
       buf[len++] = c;
     }
 
-    if (len == 0 && in.eof()) {
+    if (in.bad() || (in.fail() && !in.eof()) || (len == 0 && in.eof())) {
       delete[] buf;
       return nullptr;
     }
@@ -95,41 +95,50 @@ int main()
 {
   const char *const err = "error: not enough memory\n";
 
-  char *const line = readLine(std::cin);
+  char *const line = sokolova::readLine(std::cin);
 
   if (!line) {
-    std::cerr << err;
-    return 1;
+    if (!std::cin) {
+      std::cerr << "error: cannot read input\n";
+    } else {
+      std::cerr << err;
+    }
+    return sokolova::failure;
   }
 
   char *cmn = nullptr;
   char *lat = nullptr;
 
   try {
-    cmn = new char[stringLength(line) + 1];
-    lat = new char[LAT_TWO_BUF];
-  } catch (const std::bad_alloc &) {
+    cmn = new char[sokolova::stringLength(line) + 1];
+    lat = new char[sokolova::LAT_TWO_BUF];
+  } catch (const std::exception &) {
     delete[] cmn;
     delete[] lat;
     delete[] line;
     std::cerr << err;
-    return 1;
+    return sokolova::failure;
   }
 
-  cmnSym(cmn, line, SECOND_CMN);
-  latTwo(lat, line, SECOND_LAT);
+  sokolova::cmnSym(cmn, line, sokolova::SECOND_CMN);
+  sokolova::latTwo(lat, line, sokolova::SECOND_LAT);
 
   std::cout << cmn << '\n';
   std::cout << lat << '\n';
+  std::cout.flush();
 
   delete[] cmn;
   delete[] lat;
   delete[] line;
 
-  return 0;
+  if (!std::cout) {
+    std::cerr << "error: cannot write output\n";
+    return sokolova::failure;
+  }
+  return sokolova::success;
 }
 
-char *cmnSym(char *dest, const char *s1, const char *s2) noexcept
+char *sokolova::cmnSym(char *dest, const char *s1, const char *s2) noexcept
 {
   char *out = dest;
 
@@ -143,10 +152,10 @@ char *cmnSym(char *dest, const char *s1, const char *s2) noexcept
   return dest;
 }
 
-namespace {
+namespace sokolova {
   constexpr std::size_t LAT_COUNT = 26;
 
-  void markLetters(unsigned char *seen, const char *s) noexcept
+  static void markLetters(unsigned char *seen, const char *s) noexcept
   {
     for (const char *i = s; *i; ++i) {
       const int c = static_cast< unsigned char >(*i);
@@ -162,7 +171,7 @@ namespace {
   }
 }
 
-char *latTwo(char *dest, const char *s1, const char *s2) noexcept
+char *sokolova::latTwo(char *dest, const char *s1, const char *s2) noexcept
 {
   unsigned char seen[LAT_COUNT] = {};
 
