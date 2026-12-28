@@ -4,11 +4,14 @@
 
 namespace stamboliyski
 {
-  void inputn_str(char *&arr, size_t &sizecount) noexcept
+  bool inputn_str(char *&arr, size_t &sizecount) noexcept
   {
     const size_t set_arr_size = 51;
     char temp_arr[set_arr_size];
-    std::cin >> temp_arr;
+    if (!(std::cin >> temp_arr))
+    {
+      return false;
+    }
     sizecount = 0;
     size_t check = 0;
     for (size_t i = 0; i < set_arr_size; i++)
@@ -16,18 +19,24 @@ namespace stamboliyski
       if (temp_arr[i] == '\0')
       {
         check = 1;
+        i = 51;
       }
       if (check == 0)
       {
         sizecount++;
       }
     }
-    arr = static_cast<char *>(malloc(sizecount + 1));
+    arr = static_cast< char * >(malloc(sizecount + 1));
+    if (arr == nullptr)
+    {
+      return false;
+    }
     for (size_t i = 0; i < sizecount; i++)
     {
       arr[i] = temp_arr[i];
     }
     arr[sizecount] = '\0';
+    return true;
   }
 
   void popin(char *&arr, size_t &index, char character)
@@ -43,7 +52,7 @@ namespace stamboliyski
     {
       higher = size_two;
     }
-    bigar = static_cast<char *>(malloc(size_one + size_two + 1));
+    bigar = static_cast< char * >(malloc(size_one + size_two + 1));
     if (bigar == nullptr)
     {
       throw std::bad_alloc();
@@ -81,7 +90,7 @@ namespace stamboliyski
     }
     if (count > 0)
     {
-      numarr = static_cast<char *>(malloc(count + 1));
+      numarr = static_cast< char * >(malloc(count + 1));
       if (numarr == nullptr)
       {
         throw std::bad_alloc();
@@ -114,8 +123,10 @@ int main()
   size_t size_one = 0;
   char *str_two = nullptr;
   size_t size_two = 0;
-  stamboliyski::inputn_str(str_one, size_one);
-  stamboliyski::inputn_str(str_two, size_two);
+  if ((!stamboliyski::inputn_str(str_one, size_one)) || (!stamboliyski::inputn_str(str_two, size_two)))
+  {
+    return bad_aloc_err;
+  }
   std::cout << str_one << "\n"
             << str_two << "\n";
   char *bigarr = nullptr;
