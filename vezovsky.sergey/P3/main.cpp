@@ -6,9 +6,20 @@
 
 namespace vezovsky
 {
-  const std::size_t fixedLimit = 10000;
+  constexpr std::size_t limit = 10000;
+  constexpr int success = 0;
+  constexpr int startup_error = 1;
+  constexpr int data_error = 2;
+  constexpr int expected_argc = 4;
+  constexpr int mode_argument = 1;
+  constexpr int input_argument = 2;
+  constexpr int output_argument = 3;
+  constexpr char fixed_mode = '1';
+  constexpr char dynamic_mode = '2';
+  constexpr int max_element = std::numeric_limits< int >::max();
+  constexpr std::size_t first_increment = 1;
 
-  bool readDimensions(std::istream& in, std::size_t& rows, std::size_t& cols)
+  bool readdimensions(std::istream& in, std::size_t& rows, std::size_t& cols)
   {
     long long int r = 0;
     long long int c = 0;
@@ -21,88 +32,115 @@ namespace vezovsky
     return cols == 0 || rows <= std::numeric_limits< std::size_t >::max() / cols;
   }
 
-  // Вариант 11 [NUM-COL-LSR]
-  std::size_t findColumnWithLongestRun(const int* data, std::size_t rows, std::size_t cols)
+  std::size_t findcolumnwithlongestrun(const int* m, std::size_t h, std::size_t w)
   {
-    if (rows == 0 || cols == 0)
+    if (h == 0 || w == 0)
     {
       return 0;
     }
-    std::size_t bestLength = 1;
-    std::size_t bestColumn = 1;
-    for (std::size_t col = 0; col < cols; col++)
+    std::size_t best = 1;
+    std::size_t col = 1;
+    for (std::size_t j = 0; j < w; j++)
     {
-      std::size_t length = 1;
-      for (std::size_t row = 1; row < rows; row++)
+      std::size_t run = 1;
+      for (std::size_t i = 1; i < h; i++)
       {
-        length = (data[row * cols + col] == data[(row - 1) * cols + col]) ? length + 1 : 1;
-        if (length > bestLength)
+        run = (m[i * w + j] == m[(i - 1) * w + j]) ? run + 1 : 1;
+        if (run > best)
         {
-          bestLength = length;
-          bestColumn = col + 1;
+          best = run;
+          col = j + 1;
         }
       }
     }
-    return bestColumn;
+    return col;
   }
 
-  // Вариант 6 [LFT-BOT-CNT]: top, left - включающие границы; bottom, right - исключающие
-  void addSpiral(int* data, std::size_t rows, std::size_t cols)
+  bool addincrement(int& value, std::size_t step)
+  {
+    const long long remaining = static_cast< long long >(max_element) - value;
+    if (step > static_cast< unsigned long long >(remaining))
+    {
+      return false;
+    }
+    value = static_cast< int >(value + static_cast< long long >(step));
+    return true;
+  }
+
+  bool addspiral(int* m, std::size_t rows, std::size_t cols)
   {
     std::size_t top = 0, left = 0, bottom = rows, right = cols;
-    int number = 1;
+    std::size_t step = first_increment;
     while (top < bottom && left < right)
     {
-      for (std::size_t col = left; col < right; col++)
+      for (std::size_t j = left; j < right; j++)
       {
-        data[(bottom - 1) * cols + col] += number++;
+        if (!addincrement(m[(bottom - 1) * cols + j], step++))
+        {
+          return false;
+        }
       }
       bottom--;
       if (top < bottom)
       {
-        for (std::size_t row = bottom; row > top; row--)
+        for (std::size_t i = bottom; i > top; i--)
         {
-          data[(row - 1) * cols + (right - 1)] += number++;
+          if (!addincrement(m[(i - 1) * cols + (right - 1)], step++))
+          {
+            return false;
+          }
         }
         right--;
       }
       if (top < bottom && left < right)
       {
-        for (std::size_t col = right; col > left; col--)
+        for (std::size_t j = right; j > left; j--)
         {
-          data[top * cols + (col - 1)] += number++;
+          if (!addincrement(m[top * cols + (j - 1)], step++))
+          {
+            return false;
+          }
         }
         top++;
       }
       if (top < bottom && left < right)
       {
-        for (std::size_t row = top; row < bottom; row++)
+        for (std::size_t i = top; i < bottom; i++)
         {
-          data[row * cols + left] += number++;
+          if (!addincrement(m[i * cols + left], step++))
+          {
+            return false;
+          }
         }
         left++;
       }
     }
+    return true;
   }
 
-  int processMatrix(std::istream& in, std::ostream& out, int* data, std::size_t rows, std::size_t cols)
+  int processmatrix(std::istream& in, std::ostream& out, int* data, std::size_t rows, std::size_t cols)
   {
     for (std::size_t i = 0; i < rows * cols; i++)
     {
       if (!(in >> data[i]))
       {
-        std::cerr << "Error: invalid matrix data\n";
-        return 2;
+        std::cerr << "error: invalid matrix data\n";
+        return data_error;
       }
     }
     char extra = '\0';
     if (in >> extra)
     {
-      std::cerr << "Error: extra data after matrix\n";
-      return 2;
+      std::cerr << "error: extra data after matrix\n";
+      return data_error;
     }
-    out << findColumnWithLongestRun(data, rows, cols) << '\n';
-    addSpiral(data, rows, cols);
+    const std::size_t column = findcolumnwithlongestrun(data, rows, cols);
+    if (!addspiral(data, rows, cols))
+    {
+      std::cerr << "error: matrix element overflow\n";
+      return data_error;
+    }
+    out << column << '\n';
     out << rows << ' ' << cols;
     for (std::size_t i = 0; i < rows * cols; i++)
     {
@@ -111,54 +149,54 @@ namespace vezovsky
     out << '\n';
     if (!out)
     {
-      std::cerr << "Error: cannot write in output file\n";
-      return 2;
+      std::cerr << "error: cannot write in output file\n";
+      return data_error;
     }
-    return 0;
+    return success;
   }
 
-  int runLab(int argc, char** argv)
+  int runlab(int argc, char** argv)
   {
-    if (argc != 4)
+    if (argc != expected_argc)
     {
-      std::cerr << "Error: wrong number of arguments\n";
-      return 1;
+      std::cerr << "error: wrong number of arguments\n";
+      return startup_error;
     }
-    const char* mode = argv[1];
-    if ((mode[0] != '1' && mode[0] != '2') || mode[1] != '\0')
+    const char* const mode = argv[mode_argument];
+    if ((mode[0] != fixed_mode && mode[0] != dynamic_mode) || mode[1] != '\0')
     {
-      std::cerr << "Error: first parameter must be 1 or 2\n";
-      return 1;
+      std::cerr << "error: first parameter must be 1 or 2\n";
+      return startup_error;
     }
-    std::ifstream in{argv[2]};
+    std::ifstream in{argv[input_argument]};
     if (!in)
     {
-      std::cerr << "Error: cannot open input file\n";
-      return 1;
+      std::cerr << "error: cannot open input file\n";
+      return startup_error;
     }
-    std::ofstream out{argv[3]};
+    std::ofstream out{argv[output_argument]};
     if (!out)
     {
-      std::cerr << "Error: cannot open output file\n";
-      return 1;
+      std::cerr << "error: cannot open output file\n";
+      return startup_error;
     }
     std::size_t rows = 0;
     std::size_t cols = 0;
-    if (!readDimensions(in, rows, cols))
+    if (!readdimensions(in, rows, cols))
     {
-      std::cerr << "Error: invalid matrix size\n";
-      return 2;
+      std::cerr << "error: invalid matrix size\n";
+      return data_error;
     }
     const std::size_t total = rows * cols;
-    if (mode[0] == '1')
+    if (mode[0] == fixed_mode)
     {
-      if (total > fixedLimit)
+      if (total > limit)
       {
-        std::cerr << "Error: matrix size is bigger than " << fixedLimit << "\n";
-        return 2;
+        std::cerr << "error: matrix size is bigger than " << limit << "\n";
+        return data_error;
       }
-      int data[fixedLimit] = {};
-      return processMatrix(in, out, data, rows, cols);
+      int data[limit] = {};
+      return processmatrix(in, out, data, rows, cols);
     }
     int* data = nullptr;
     try
@@ -167,10 +205,10 @@ namespace vezovsky
     }
     catch (const std::bad_alloc&)
     {
-      std::cerr << "Error: not enough memory\n";
-      return 2;
+      std::cerr << "error: not enough memory\n";
+      return data_error;
     }
-    int code = processMatrix(in, out, data, rows, cols);
+    const int code = processmatrix(in, out, data, rows, cols);
     delete[] data;
     return code;
   }
@@ -178,6 +216,5 @@ namespace vezovsky
 
 int main(int argc, char** argv)
 {
-  return vezovsky::runLab(argc, argv);
+  return vezovsky::runlab(argc, argv);
 }
-
