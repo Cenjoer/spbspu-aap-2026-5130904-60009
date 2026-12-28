@@ -65,7 +65,7 @@ namespace shulzhenko
 
   double Concave::getArea() const
   {
-    double sum = 0.0;
+    double sum = 0.0; 
     for (int i = 0; i < 4; ++i)
     {
       const point_t &a = p_[i];
@@ -83,7 +83,7 @@ namespace shulzhenko
     const double max_y = std::max({p_[0].y, p_[1].y, p_[2].y, p_[3].y});
 
     rectangle_t frame = {};
-    frame.width = max_x - min_x;  
+    frame.width = max_x - min_x;
     frame.height = max_y - min_y;
     frame.pos.x = min_x + frame.width / 2;
     frame.pos.y = min_y + frame.height / 2;
