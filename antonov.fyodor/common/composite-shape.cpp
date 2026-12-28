@@ -1,7 +1,6 @@
 #include "composite-shape.hpp"
 
 #include <stdexcept>
-#include <utility>
 
 namespace
 {
