@@ -33,10 +33,10 @@ namespace zybtsev
       bool has = false;
       for (size_t i = 0; i < rows; i++)
       {
-        const long long j = static_cast<long long>(s) - static_cast<long long>(i);
-        if (j >= 0 && static_cast<size_t>(j) < cols)
+        const long long j = static_cast< long long >(s) - static_cast< long long >(i);
+        if (j >= 0 && static_cast< size_t >(j) < cols)
         {
-          sum += a[i * cols + static_cast<size_t>(j)];
+          sum += a[i * cols + static_cast< size_t >(j)];
           has = true;
         }
       }
@@ -60,10 +60,10 @@ namespace zybtsev
     }
     const int dr[4] = {-1, 0, 1, 0};
     const int dc[4] = {0, 1, 0, -1};
-    long long r = static_cast<long long>(rows) - 1, c = 0;
+    long long r = static_cast< long long >(rows) - 1, c = 0;
     int dir = 0;
-    matrix[static_cast<size_t>(r) * cols + static_cast<size_t>(c)] -= 1;
-    visited[static_cast<size_t>(r) * cols + static_cast<size_t>(c)] = true;
+    matrix[static_cast< size_t >(r) * cols + static_cast< size_t >(c)] -= 1;
+    visited[static_cast< size_t >(r) * cols + static_cast< size_t >(c)] = true;
     size_t count = 1;
     long long dec = 2;
     while (count < total)
@@ -71,8 +71,7 @@ namespace zybtsev
       const long long nr = r + dr[dir];
       const long long nc = c + dc[dir];
       bool moved = false;
-      if (nr >= 0 && static_cast<size_t>(nr) < rows && nc >= 0 && static_cast<size_t>(nc) < cols &&
-          !visited[static_cast<size_t>(nr) * cols + static_cast<size_t>(nc)])
+      if (nr >= 0 && static_cast< size_t >(nr) < rows && nc >= 0 && static_cast< size_t >(nc) < cols && !visited[static_cast< size_t >(nr) * cols + static_cast< size_t >(nc)])
       {
         r = nr;
         c = nc;
@@ -83,9 +82,7 @@ namespace zybtsev
         dir = (dir + 1) % 4;
         const long long next_r = r + dr[dir];
         const long long next_c = c + dc[dir];
-        if (next_r >= 0 && static_cast<size_t>(next_r) < rows && next_c >= 0 &&
-            static_cast<size_t>(next_c) < cols &&
-            !visited[static_cast<size_t>(next_r) * cols + static_cast<size_t>(next_c)])
+        if (next_r >= 0 && static_cast< size_t >(next_r) < rows && next_c >= 0 && static_cast< size_t >(next_c) < cols && !visited[static_cast< size_t >(next_r) * cols + static_cast< size_t >(next_c)])
         {
           r = next_r;
           c = next_c;
@@ -96,8 +93,8 @@ namespace zybtsev
       {
         break;
       }
-      matrix[static_cast<size_t>(r) * cols + static_cast<size_t>(c)] -= dec;
-      visited[static_cast<size_t>(r) * cols + static_cast<size_t>(c)] = true;
+      matrix[static_cast< size_t >(r) * cols + static_cast< size_t >(c)] -= dec;
+      visited[static_cast< size_t >(r) * cols + static_cast< size_t >(c)] = true;
       count++;
       dec++;
     }
@@ -152,8 +149,8 @@ int main(int argc, char* argv[])
     {
       return zybtsev::exit_invalid_input;
     }
-    const size_t rows = static_cast<size_t>(input_rows);
-    const size_t cols = static_cast<size_t>(input_cols);
+    const size_t rows = static_cast< size_t >(input_rows);
+    const size_t cols = static_cast< size_t >(input_cols);
     if (rows > 0 && cols > zybtsev::max_matrix_size / rows)
     {
       return zybtsev::exit_overflow;
@@ -200,8 +197,8 @@ int main(int argc, char* argv[])
     else if (num == zybtsev::heap_mode)
     {
       const size_t n = (total > 0) ? total : 1;
-      std::unique_ptr<long long[]> matrix(new long long[n]);
-      std::unique_ptr<bool[]> visited(new bool[n]);
+      std::unique_ptr< long long[] > matrix(new long long[n]);
+      std::unique_ptr< bool[] > visited(new bool[n]);
       return process(matrix.get(), visited.get());
     }
     return zybtsev::exit_invalid_input;
