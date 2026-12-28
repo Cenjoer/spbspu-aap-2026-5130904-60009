@@ -7,13 +7,13 @@ namespace stamboliyski
   void inputn_str(char *&arr, size_t &sizecount) noexcept
   {
     const size_t set_arr_size = 51;
-    char temparr[set_arr_size];
-    std::cin >> temparr;
+    char temp_arr[set_arr_size];
+    std::cin >> temp_arr;
     sizecount = 0;
     size_t check = 0;
     for (size_t i = 0; i < set_arr_size; i++)
     {
-      if (temparr[i] == '\0')
+      if (temp_arr[i] == '\0')
       {
         check = 1;
       }
@@ -25,7 +25,7 @@ namespace stamboliyski
     arr = (char *)malloc(sizecount + 1);
     for (size_t i = 0; i < sizecount; i++)
     {
-      arr[i] = temparr[i];
+      arr[i] = temp_arr[i];
     }
     arr[sizecount] = '\0';
   }
