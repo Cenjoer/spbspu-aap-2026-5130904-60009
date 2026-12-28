@@ -199,8 +199,8 @@ int main(int argc, char* argv[])
     else if (num == zybtsev::heap_mode)
     {
       const size_t n = (total > 0) ? total : 1;
-      std::unique_ptr< long long[] > matrix(new long long[n]);
-      std::unique_ptr< bool[] > visited(new bool[n]);
+      const std::unique_ptr< long long[] > matrix(new long long[n]);
+      const std::unique_ptr< bool[] > visited(new bool[n]);
       return process(matrix.get(), visited.get());
     }
     return zybtsev::exit_invalid_input;
