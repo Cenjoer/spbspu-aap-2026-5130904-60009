@@ -4,7 +4,7 @@
 
 namespace stamboliyski
 {
-  bool inputn_str(char *&arr, size_t &sizecount) noexcept
+  bool inputStr(char *&arr, size_t &sizecount) noexcept
   {
     const size_t set_arr_size = 51;
     char temp_arr[set_arr_size];
@@ -19,7 +19,7 @@ namespace stamboliyski
       if (temp_arr[i] == '\0')
       {
         check = 1;
-        i = 51;
+        i = set_arr_size;
       }
       if (check == 0)
       {
@@ -45,7 +45,7 @@ namespace stamboliyski
     index++;
   }
 
-  void task_uni_two(char *arr_one, const size_t size_one, char *arr_two, const size_t size_two, char *&bigar)
+  void taskUniTwo(char *arr_one, const size_t size_one, char *arr_two, const size_t size_two, char *&bigar)
   {
     size_t higher = size_one;
     if (size_two > higher)
@@ -73,9 +73,9 @@ namespace stamboliyski
     std::cout << bigar << "\n";
   }
 
-  void task_dgt_snd(char *arr_one, char *arr_two, const size_t size_two, char *&numarr)
+  void taskDgtSnd(char *arr_one, char *arr_two, const size_t size_two, char *&numarr)
   {
-    const char *nums = {"0123456789"};
+    const char const *const nums = {"0123456789"};
     const size_t size_nums_array = 10;
     size_t count = 0;
     for (size_t i = 0; i < size_two; i++)
