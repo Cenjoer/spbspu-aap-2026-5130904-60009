@@ -132,7 +132,7 @@ int main()
   size_t size_two = 0;
   char *bigarr = nullptr;
   char *numarr = nullptr;
-  if ((!stamboliyski::inputn_str(str_one, size_one)) || (!stamboliyski::inputn_str(str_two, size_two)))
+  if ((!stamboliyski::inputStr(str_one, size_one)) || (!stamboliyski::inputStr(str_two, size_two)))
   {
     std::cerr << "Input error or bad alloc\n";
     stamboliyski::freeAll(str_one, str_two, bigarr, numarr);
@@ -143,7 +143,7 @@ int main()
   bool bad_alloc_check = false;
   try
   {
-    stamboliyski::task_uni_two(str_one, size_one, str_two, size_two, bigarr);
+    stamboliyski::taskUniTwo(str_one, size_one, str_two, size_two, bigarr);
   }
   catch (const std::bad_alloc &e)
   {
@@ -152,7 +152,7 @@ int main()
   }
   try
   {
-    stamboliyski::task_dgt_snd(str_one, str_two, size_two, numarr);
+    stamboliyski::taskDgtSnd(str_one, str_two, size_two, numarr);
   }
   catch (const std::bad_alloc &e)
   {
