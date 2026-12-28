@@ -59,8 +59,8 @@ namespace stamboliyski
 
   void taskUniTwo(const char *arr_one, const char *arr_two, char **bigar)
   {
-    size_t size_one = getLen(arr_one);
-    size_t size_two = getLen(arr_two);
+    const size_t size_one = getLen(arr_one);
+    const size_t size_two = getLen(arr_two);
     size_t higher = size_one;
     if (size_two > higher)
     {
@@ -89,7 +89,7 @@ namespace stamboliyski
 
   void taskDgtSnd(const char *arr_one, const char *arr_two, char **numarr)
   {
-    size_t size_two = getLen(arr_two);
+    const size_t size_two = getLen(arr_two);
     const char *const nums = {"0123456789"};
     const size_t size_nums_array = 10;
     size_t count = 0;
