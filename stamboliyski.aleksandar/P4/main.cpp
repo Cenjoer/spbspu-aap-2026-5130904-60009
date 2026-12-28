@@ -75,7 +75,7 @@ namespace stamboliyski
 
   void taskDgtSnd(char *arr_one, char *arr_two, const size_t size_two, char *&numarr)
   {
-    const char const *const nums = {"0123456789"};
+    const char *const nums = {"0123456789"};
     const size_t size_nums_array = 10;
     size_t count = 0;
     for (size_t i = 0; i < size_two; i++)
