@@ -115,8 +115,8 @@ namespace aristov
             return false;
         }
 
-        std::size_t rows = static_cast<std::size_t>(rowsInput);
-        std::size_t cols = static_cast<std::size_t>(colsInput);
+        const std::size_t rows = static_cast<std::size_t>(rowsInput);
+        const std::size_t cols = static_cast<std::size_t>(colsInput);
 
         if (cols != 0 &&
             rows > std::numeric_limits<std::size_t>::max() / cols)
@@ -124,7 +124,7 @@ namespace aristov
             return false;
         }
 
-        std::size_t size = rows * cols;
+        const std::size_t size = rows * cols;
 
         if (mode == 1)
         {
@@ -140,9 +140,9 @@ namespace aristov
 
         if (mode == 2)
         {
-            int* matrix = new int[size];
+            int* const matrix = new int[size];
 
-            bool result = processMatrix(input, output, matrix, rows, cols);
+            const bool result = processMatrix(input, output, matrix, rows, cols);
 
             delete[] matrix;
 
@@ -161,7 +161,7 @@ int main(int argc, char* argv[])
         return 1;
     }
 
-    int mode;
+    int mode = 0;
 
     if (argv[1][0] == '1' && argv[1][1] == '\0')
     {
