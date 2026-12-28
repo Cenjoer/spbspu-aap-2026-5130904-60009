@@ -1,7 +1,6 @@
 #include "composite-shape.hpp"
 #include <cstddef>
 #include <stdexcept>
-#include <utility>
 
 namespace safarbekov
 {
@@ -60,8 +59,11 @@ safarbekov::CompositeShape& safarbekov::CompositeShape::operator=(const Composit
 
 safarbekov::CompositeShape& safarbekov::CompositeShape::operator=(CompositeShape&& other) noexcept
 {
-  CompositeShape moved(std::move(other));
-  swap(moved);
+  if (this != &other)
+  {
+    clear();
+    swap(other);
+  }
   return *this;
 }
 
@@ -206,8 +208,12 @@ bool safarbekov::CompositeShape::empty() const
 
 void safarbekov::CompositeShape::swap(CompositeShape& other) noexcept
 {
-  std::swap(shapes_, other.shapes_);
-  std::swap(size_, other.size_);
+  Shape** const shapes = shapes_;
+  const std::size_t size = size_;
+  shapes_ = other.shapes_;
+  size_ = other.size_;
+  other.shapes_ = shapes;
+  other.size_ = size;
 }
 
 void safarbekov::CompositeShape::checkNotEmpty() const
