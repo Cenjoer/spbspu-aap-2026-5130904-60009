@@ -3,13 +3,13 @@
 #include <cstddef>
 #include <limits>
 
-constexpr int EXIT_OK = 0;
-constexpr int EXIT_INVALID_INPUT = 1;
-constexpr int EXIT_OVERFLOW = 2;
-constexpr int EXIT_OVEREXC = 3;
-
 namespace zybtsev
 {
+  constexpr int EXIT_OK = 0;
+  constexpr int EXIT_INVALID_INPUT = 1;
+  constexpr int EXIT_OVERFLOW = 2;
+  constexpr int EXIT_OVEREXC = 3;
+
   bool isPythagorian(int a, int b, int c)
   {
     if (a <= 0 || b <= 0 || c <= 0)
