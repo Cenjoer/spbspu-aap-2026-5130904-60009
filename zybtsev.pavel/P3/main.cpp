@@ -71,9 +71,7 @@ namespace zybtsev
       const long long nr = r + dr[dir];
       const long long nc = c + dc[dir];
       bool moved = false;
-      if (nr >= 0 && static_cast< size_t >(nr) < rows
-    && nc >= 0
-    && static_cast< size_t >(nc) < cols
+      if (nr >= 0 && static_cast< size_t >(nr) < rows && nc >= 0 && static_cast< size_t >(nc) < cols
     && !visited[static_cast< size_t >(nr) * cols + static_cast< size_t >(nc)])
       {
         r = nr;
@@ -85,9 +83,7 @@ namespace zybtsev
         dir = (dir + 1) % 4;
         const long long next_r = r + dr[dir];
         const long long next_c = c + dc[dir];
-        if (next_r >= 0 && static_cast< size_t >(next_r) < rows
-    && next_c >= 0
-    && static_cast< size_t >(next_c) < cols
+        if (next_r >= 0 && static_cast< size_t >(next_r) < rows && next_c >= 0 && static_cast< size_t >(next_c) < cols
     && !visited[static_cast< size_t >(next_r) * cols + static_cast< size_t >(next_c)])
         {
           r = next_r;
