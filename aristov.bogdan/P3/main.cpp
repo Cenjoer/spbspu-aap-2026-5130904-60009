@@ -4,136 +4,137 @@
 #include <limits>
 
 namespace aristov {
-constexpr int STATIC_MODE = 1;
-constexpr int DYNAMIC_MODE = 2;
-constexpr int ARGUMENT_COUNT = 4;
-constexpr int INPUT_FILE_INDEX = 2;
-constexpr int OUTPUT_FILE_INDEX = 3;
-constexpr int PROCESSING_ERROR = 2;
-const std::size_t MAX_SIZE = 10000;
+  constexpr int STATIC_MODE = 1;
+  constexpr int DYNAMIC_MODE = 2;
+  constexpr int ARGUMENT_COUNT = 4;
+  constexpr int INPUT_FILE_INDEX = 2;
+  constexpr int OUTPUT_FILE_INDEX = 3;
+  constexpr int PROCESSING_ERROR = 2;
+  const std::size_t MAX_SIZE = 10000;
 
-bool processMatrix(std::istream &input, std::ostream &output, int *const matrix,
-                   std::size_t rows, std::size_t cols) {
-  for (std::size_t i = 0; i < rows * cols; ++i) {
-    if (!(input >> matrix[i])) {
-      return false;
-    }
-  }
-
-  long long min_sum = 0;
-  bool has_diagonal = false;
-
-  for (std::size_t start_col = 0; start_col < cols; ++start_col) {
-    long long sum = 0;
-    std::size_t r = 0;
-    std::size_t c = start_col;
-
-    while (r < rows && c < cols) {
-      sum += matrix[r * cols + c];
-      ++r;
-      ++c;
+  bool processMatrix(std::istream &input, std::ostream &output, int *const matrix, std::size_t rows, std::size_t cols)
+  {
+    for (std::size_t i = 0; i < rows * cols; ++i) {
+      if (!(input >> matrix[i])) {
+        return false;
+      }
     }
 
-    if (!has_diagonal || sum < min_sum) {
-      min_sum = sum;
-      has_diagonal = true;
-    }
-  }
+    long long min_sum = 0;
+    bool has_diagonal = false;
 
-  for (std::size_t start_row = 1; start_row < rows; ++start_row) {
-    long long sum = 0;
-    std::size_t r = start_row;
-    std::size_t c = 0;
+    for (std::size_t start_col = 0; start_col < cols; ++start_col) {
+      long long sum = 0;
+      std::size_t r = 0;
+      std::size_t c = start_col;
 
-    while (r < rows && c < cols) {
-      sum += matrix[r * cols + c];
-      ++r;
-      ++c;
-    }
-
-    if (!has_diagonal || sum < min_sum) {
-      min_sum = sum;
-      has_diagonal = true;
-    }
-  }
-
-  std::size_t best_column = 0;
-  std::size_t best_length = 0;
-
-  for (std::size_t c = 0; c < cols; ++c) {
-    std::size_t current_length = 1;
-
-    if (rows > 0 && current_length > best_length) {
-      best_length = current_length;
-      best_column = c + 1;
-    }
-
-    for (std::size_t r = 1; r < rows; ++r) {
-      if (matrix[r * cols + c] == matrix[(r - 1) * cols + c]) {
-        ++current_length;
-      } else {
-        current_length = 1;
+      while (r < rows && c < cols) {
+        sum += matrix[r * cols + c];
+        ++r;
+        ++c;
       }
 
-      if (current_length > best_length) {
+      if (!has_diagonal || sum < min_sum) {
+        min_sum = sum;
+        has_diagonal = true;
+      }
+    }
+
+    for (std::size_t start_row = 1; start_row < rows; ++start_row) {
+      long long sum = 0;
+      std::size_t r = start_row;
+      std::size_t c = 0;
+
+      while (r < rows && c < cols) {
+        sum += matrix[r * cols + c];
+        ++r;
+        ++c;
+      }
+
+      if (!has_diagonal || sum < min_sum) {
+        min_sum = sum;
+        has_diagonal = true;
+      }
+    }
+
+    std::size_t best_column = 0;
+    std::size_t best_length = 0;
+
+    for (std::size_t c = 0; c < cols; ++c) {
+      std::size_t current_length = 1;
+
+      if (rows > 0 && current_length > best_length) {
         best_length = current_length;
         best_column = c + 1;
       }
+
+      for (std::size_t r = 1; r < rows; ++r) {
+        if (matrix[r * cols + c] == matrix[(r - 1) * cols + c]) {
+          ++current_length;
+        } else {
+          current_length = 1;
+        }
+
+        if (current_length > best_length) {
+          best_length = current_length;
+          best_column = c + 1;
+        }
+      }
     }
+
+    if (!has_diagonal) {
+      min_sum = 0;
+    }
+
+    output << min_sum << '\n';
+    output << best_column << '\n';
+
+    return output.good();
   }
 
-  if (!has_diagonal) {
-    min_sum = 0;
-  }
+  bool run(std::istream &input, std::ostream &output, int mode)
+  {
+    long long rows_input = 0;
+    long long cols_input = 0;
 
-  output << min_sum << '\n';
-  output << best_column << '\n';
-
-  return output.good();
-}
-
-bool run(std::istream &input, std::ostream &output, int mode) {
-  long long rows_input = 0;
-  long long cols_input = 0;
-
-  if (!(input >> rows_input >> cols_input) || rows_input < 0 ||
-      cols_input < 0) {
-    return false;
-  }
-
-  const std::size_t rows = static_cast<std::size_t>(rows_input);
-  const std::size_t cols = static_cast<std::size_t>(cols_input);
-
-  if (cols != 0 && rows > std::numeric_limits<std::size_t>::max() / cols) {
-    return false;
-  }
-
-  const std::size_t size = rows * cols;
-
-  if (mode == STATIC_MODE) {
-    if (size > MAX_SIZE) {
+    if (!(input >> rows_input >> cols_input) || rows_input < 0 || cols_input < 0) {
       return false;
     }
 
-    int matrix[MAX_SIZE];
-    return processMatrix(input, output, matrix, rows, cols);
+    const std::size_t rows = static_cast< std::size_t >(rows_input);
+    const std::size_t cols = static_cast< std::size_t >(cols_input);
+
+    if (cols != 0 && rows > std::numeric_limits< std::size_t >::max() / cols) {
+      return false;
+    }
+
+    const std::size_t size = rows * cols;
+
+    if (mode == STATIC_MODE) {
+      if (size > MAX_SIZE) {
+        return false;
+      }
+
+      int matrix[MAX_SIZE];
+      return processMatrix(input, output, matrix, rows, cols);
+    }
+
+    if (mode == DYNAMIC_MODE) {
+      int *const matrix = new int[size];
+
+      const bool result = processMatrix(input, output, matrix, rows, cols);
+
+      delete[] matrix;
+
+      return result;
+    }
+
+    return false;
   }
-
-  if (mode == DYNAMIC_MODE) {
-    int *const matrix = new int[size];
-
-    const bool result = processMatrix(input, output, matrix, rows, cols);
-
-    delete[] matrix;
-
-    return result;
-  }
-
-  return false;
 }
-} // namespace aristov
 
-int main(int argc, char *argv[]) {
+int main(int argc, char *argv[])
+{
   if (argc != aristov::ARGUMENT_COUNT) {
     std::cerr << "Error: expected 3 arguments\n";
     return 1;
