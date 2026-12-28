@@ -26,7 +26,7 @@ namespace stamboliyski
         sizecount++;
       }
     }
-    arr = static_cast<char *>(malloc(sizecount + 1));
+    arr = static_cast< char * >(malloc(sizecount + 1));
     if (arr == nullptr)
     {
       return false;
@@ -52,7 +52,7 @@ namespace stamboliyski
     {
       higher = size_two;
     }
-    bigar = static_cast<char *>(malloc(size_one + size_two + 1));
+    bigar = static_cast< char * >(malloc(size_one + size_two + 1));
     if (bigar == nullptr)
     {
       throw std::bad_alloc();
@@ -90,7 +90,7 @@ namespace stamboliyski
     }
     if (count > 0)
     {
-      numarr = static_cast<char *>(malloc(count + 1));
+      numarr = static_cast< char * >(malloc(count + 1));
       if (numarr == nullptr)
       {
         throw std::bad_alloc();
