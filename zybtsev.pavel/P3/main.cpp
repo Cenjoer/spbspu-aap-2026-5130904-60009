@@ -14,7 +14,7 @@ namespace zybtsev
   const long long max_matrix_size = 10000000LL;
   const long long stack_size = 10000LL;
 
-  long long min_anti_diagonal_sum(const long long* a, long long rows, long long cols)
+  long long minAntiDiagonalSum(const long long* a, long long rows, long long cols)
   {
     if (rows == 0 || cols == 0)
     {
@@ -42,7 +42,7 @@ namespace zybtsev
     return best == std::numeric_limits< long long >::max() ? 0 : best;
   }
 
-  void spiral_process(long long* matrix, bool* visited, long long rows, long long cols, long long total)
+  void spiralProcess(long long* matrix, bool* visited, long long rows, long long cols, long long total)
   {
     if (total <= 0)
     {
@@ -93,7 +93,7 @@ namespace zybtsev
     }
   }
 
-  bool read_matrix(std::ifstream& fin, long long* matrix, long long total)
+  bool readMatrix(std::ifstream& fin, long long* matrix, long long total)
   {
     if (total <= 0)
     {
@@ -122,7 +122,7 @@ int main(int argc, char* argv[])
     {
       return zybtsev::exit_invalid_input;
     }
-    const char* num_str = argv[1];
+    char* num_str = argv[1];
     if (std::strcmp(num_str, "1") != 0 && std::strcmp(num_str, "2") != 0)
     {
       return zybtsev::exit_invalid_input;
@@ -201,7 +201,7 @@ int main(int argc, char* argv[])
     }
     return zybtsev::exit_ok;
   }
-  catch (const std::bad_alloc &)
+  catch (const std::bad_alloc&)
   {
     return zybtsev::exit_overflow;
   }
