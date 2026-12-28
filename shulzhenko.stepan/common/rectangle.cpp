@@ -4,7 +4,9 @@
 namespace shulzhenko
 {
   Rectangle::Rectangle(double width, double height, const point_t &center):
-    pos_(center), width_(width), height_(height)
+    pos_(center),
+    width_(width),
+    height_(height)
   {
     if (width <= 0.0 || height <= 0.0)
     {
@@ -19,7 +21,7 @@ namespace shulzhenko
 
   rectangle_t Rectangle::getFrameRect() const
   {
-    return { width_, height_, pos_ };
+    return {width_, height_, pos_};
   }
 
   void Rectangle::move(const point_t &pos)
