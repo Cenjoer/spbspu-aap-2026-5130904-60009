@@ -81,23 +81,17 @@ int main()
 
     if (overflow)
     {
-      return EXIT_OVERFLOW;
+      return zybtsev::EXIT_OVERFLOW;
     }
 
-    return EXIT_OK;
+    return zybtsev::EXIT_OK;
   }
   catch (const std::invalid_argument &)
   {
-    return EXIT_INVALID_INPUT;
+    return zybtsev::EXIT_INVALID_INPUT;
   }
   catch (...)
   {
-    return EXIT_OVEREXC;
+    return zybtsev::EXIT_OVEREXC;
   }
 }
-namespace zybtsev
-{
-  constexpr int EXIT_OK = 0;
-  constexpr int EXIT_INVALID_INPUT = 1;
-  constexpr int EXIT_OVERFLOW = 2;
-  constexpr int EXIT_OVEREXC = 3;
