@@ -16,7 +16,8 @@ namespace shulzhenko
     void scale(double coefficient) override;
 
   private:
-    point_t p_[4];
+    static constexpr size_t VERTEX_COUNT = 4;
+    point_t p_[VERTEX_COUNT];
     point_t center_;
   };
 }

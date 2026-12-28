@@ -1,3 +1,5 @@
+#include <algorithm>
+#include <cstddef>
 #include <exception>
 #include <iostream>
 #include <stdexcept>
@@ -42,15 +44,6 @@ namespace shulzhenko
     out << ", width " << frame.width << ", height " << frame.height;
   }
 
-  void printState(std::ostream &out, const char *label, const Shape &shape)
-  {
-    out << label << ":\n";
-    out << "  area: " << shape.getArea() << '\n';
-    out << "  ";
-    printFrame(out, shape.getFrameRect());
-    out << '\n';
-  }
-
   void readParameters(std::istream &in, point_t &pivot, double &factor)
   {
     if (!(in >> pivot.x >> pivot.y >> factor))
@@ -70,6 +63,42 @@ namespace shulzhenko
     }
   }
 
+  double getTotalArea(const Shape *const *shapes, std::size_t count)
+  {
+    double total = 0.0;
+    for (std::size_t i = 0; i < count; ++i)
+    {
+      total += shapes[i]->getArea();
+    }
+    return total;
+  }
+
+  rectangle_t getTotalFrame(const Shape *const *shapes, std::size_t count)
+  {
+    if (count == 0)
+    {
+      return {0.0, 0.0, {0.0, 0.0}};
+    }
+
+    const rectangle_t first = shapes[0]->getFrameRect();
+    double left = first.pos.x - first.width / 2;
+    double right = first.pos.x + first.width / 2;
+    double bottom = first.pos.y - first.height / 2;
+    double top = first.pos.y + first.height / 2;
+
+    for (std::size_t i = 1; i < count; ++i)
+    {
+      const rectangle_t frame = shapes[i]->getFrameRect();
+      left = std::min(left, frame.pos.x - frame.width / 2);
+      right = std::max(right, frame.pos.x + frame.width / 2);
+      bottom = std::min(bottom, frame.pos.y - frame.height / 2);
+      top = std::max(top, frame.pos.y + frame.height / 2);
+    }
+
+    const point_t center = {(left + right) / 2, (bottom + top) / 2};
+    return {right - left, top - bottom, center};
+  }
+
   void scaleShape(Shape &shape, const point_t &pivot, double factor)
   {
     const point_t before = shape.getFrameRect().pos;
@@ -83,6 +112,31 @@ namespace shulzhenko
     shape.move(dx, dy);
   }
 
+  void scaleShapes(Shape *const *shapes, std::size_t count, const point_t &pivot, double factor)
+  {
+    for (std::size_t i = 0; i < count; ++i)
+    {
+      scaleShape(*shapes[i], pivot, factor);
+    }
+  }
+
+  void printShapes(std::ostream &out, const Shape *const *shapes, std::size_t count)
+  {
+    for (std::size_t i = 0; i < count; ++i)
+    {
+      out << "shape " << (i + 1) << ":\n";
+      out << "  area: " << shapes[i]->getArea() << '\n';
+      out << "  ";
+      printFrame(out, shapes[i]->getFrameRect());
+      out << '\n';
+    }
+
+    out << "total area: " << getTotalArea(shapes, count) << '\n';
+    out << "total frame: ";
+    printFrame(out, getTotalFrame(shapes, count));
+    out << '\n';
+  }
+
   int run()
   {
     Rectangle rectangle1(rect1_width, rect1_height, rect1_center);
@@ -92,31 +146,21 @@ namespace shulzhenko
     Concave concave1(concave1_p1, concave1_p2, concave1_p3, concave1_p4);
     Concave concave2(concave2_p1, concave2_p2, concave2_p3, concave2_p4);
 
-    printState(std::cout, "rectangle1, initial state", rectangle1);
-    printState(std::cout, "rectangle2, initial state", rectangle2);
-    printState(std::cout, "ellipse1, initial state", ellipse1);
-    printState(std::cout, "ellipse2, initial state", ellipse2);
-    printState(std::cout, "concave1, initial state", concave1);
-    printState(std::cout, "concave2, initial state", concave2);
+    Shape *shapes[] = {&rectangle1, &rectangle2, &ellipse1, &ellipse2, &concave1, &concave2};
+    const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
+
+    std::cout << "Before scaling:\n";
+    printShapes(std::cout, shapes, count);
     std::cout << '\n';
 
     point_t pivot = {0.0, 0.0};
     double factor = 1.0;
     readParameters(std::cin, pivot, factor);
 
-    scaleShape(rectangle1, pivot, factor);
-    scaleShape(rectangle2, pivot, factor);
-    scaleShape(ellipse1, pivot, factor);
-    scaleShape(ellipse2, pivot, factor);
-    scaleShape(concave1, pivot, factor);
-    scaleShape(concave2, pivot, factor);
+    scaleShapes(shapes, count, pivot, factor);
 
-    printState(std::cout, "rectangle1, after scale", rectangle1);
-    printState(std::cout, "rectangle2, after scale", rectangle2);
-    printState(std::cout, "ellipse1, after scale", ellipse1);
-    printState(std::cout, "ellipse2, after scale", ellipse2);
-    printState(std::cout, "concave1, after scale", concave1);
-    printState(std::cout, "concave2, after scale", concave2);
+    std::cout << "After scaling:\n";
+    printShapes(std::cout, shapes, count);
 
     return 0;
   }

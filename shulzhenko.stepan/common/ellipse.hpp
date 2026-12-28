@@ -15,7 +15,9 @@ namespace shulzhenko
     void scale(double factor) override;
 
   private:
-    rectangle_t frame_;
+    double radius_x_;
+    double radius_y_;
+    point_t pos_;
   };
 }
 
