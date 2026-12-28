@@ -1,203 +1,171 @@
-#include <iostream>
+#include <cstddef>
 #include <fstream>
+#include <iostream>
 #include <limits>
 
-namespace aristov
-{
-    const std::size_t MAX_SIZE = 10000;
+namespace aristov {
+constexpr int STATIC_MODE = 1;
+constexpr int DYNAMIC_MODE = 2;
+constexpr int ARGUMENT_COUNT = 4;
+constexpr int INPUT_FILE_INDEX = 2;
+constexpr int OUTPUT_FILE_INDEX = 3;
+constexpr int PROCESSING_ERROR = 2;
+const std::size_t MAX_SIZE = 10000;
 
-    bool processMatrix(std::istream& input, std::ostream& output,
-                       int* matrix, std::size_t rows,
-                       std::size_t cols)
-    {
-        for (std::size_t i = 0; i < rows * cols; ++i)
-        {
-            if (!(input >> matrix[i]))
-            {
-                return false;
-            }
-        }
+bool processMatrix(std::istream &input, std::ostream &output, int *const matrix,
+                   std::size_t rows, std::size_t cols) {
+  for (std::size_t i = 0; i < rows * cols; ++i) {
+    if (!(input >> matrix[i])) {
+      return false;
+    }
+  }
 
-        long long minSum = 0;
-        bool hasDiagonal = false;
+  long long min_sum = 0;
+  bool has_diagonal = false;
 
-        for (std::size_t startCol = 0; startCol < cols; ++startCol)
-        {
-            long long sum = 0;
-            std::size_t r = 0;
-            std::size_t c = startCol;
+  for (std::size_t start_col = 0; start_col < cols; ++start_col) {
+    long long sum = 0;
+    std::size_t r = 0;
+    std::size_t c = start_col;
 
-            while (r < rows && c < cols)
-            {
-                sum += matrix[r * cols + c];
-                ++r;
-                ++c;
-            }
-
-            if (!hasDiagonal || sum < minSum)
-            {
-                minSum = sum;
-                hasDiagonal = true;
-            }
-        }
-
-        for (std::size_t startRow = 1; startRow < rows; ++startRow)
-        {
-            long long sum = 0;
-            std::size_t r = startRow;
-            std::size_t c = 0;
-
-            while (r < rows && c < cols)
-            {
-                sum += matrix[r * cols + c];
-                ++r;
-                ++c;
-            }
-
-            if (!hasDiagonal || sum < minSum)
-            {
-                minSum = sum;
-                hasDiagonal = true;
-            }
-        }
-
-        std::size_t bestColumn = 0;
-        std::size_t bestLength = 0;
-
-        for (std::size_t c = 0; c < cols; ++c)
-        {
-            std::size_t currentLength = 1;
-
-            if (rows > 0 && currentLength > bestLength)
-            {
-                bestLength = currentLength;
-                bestColumn = c + 1;
-            }
-
-            for (std::size_t r = 1; r < rows; ++r)
-            {
-                if (matrix[r * cols + c] == matrix[(r - 1) * cols + c])
-                {
-                    ++currentLength;
-                }
-                else
-                {
-                    currentLength = 1;
-                }
-
-                if (currentLength > bestLength)
-                {
-                    bestLength = currentLength;
-                    bestColumn = c + 1;
-                }
-            }
-        }
-
-        if (!hasDiagonal)
-        {
-            minSum = 0;
-        }
-
-        output << minSum << '\n';
-        output << bestColumn << '\n';
-
-        return output.good();
+    while (r < rows && c < cols) {
+      sum += matrix[r * cols + c];
+      ++r;
+      ++c;
     }
 
-    bool run(std::istream& input, std::ostream& output, int mode)
-    {
-        long long rowsInput = 0;
-        long long colsInput = 0;
-
-        if (!(input >> rowsInput >> colsInput) ||
-            rowsInput < 0 || colsInput < 0)
-        {
-            return false;
-        }
-
-        const std::size_t rows = static_cast<std::size_t>(rowsInput);
-        const std::size_t cols = static_cast<std::size_t>(colsInput);
-
-        if (cols != 0 &&
-            rows > std::numeric_limits<std::size_t>::max() / cols)
-        {
-            return false;
-        }
-
-        const std::size_t size = rows * cols;
-
-        if (mode == 1)
-        {
-            if (size > MAX_SIZE)
-            {
-                return false;
-            }
-
-            int matrix[MAX_SIZE];
-
-            return processMatrix(input, output, matrix, rows, cols);
-        }
-
-        if (mode == 2)
-        {
-            int* const matrix = new int[size];
-
-            const bool result = processMatrix(input, output, matrix, rows, cols);
-
-            delete[] matrix;
-
-            return result;
-        }
-
-        return false;
+    if (!has_diagonal || sum < min_sum) {
+      min_sum = sum;
+      has_diagonal = true;
     }
+  }
+
+  for (std::size_t start_row = 1; start_row < rows; ++start_row) {
+    long long sum = 0;
+    std::size_t r = start_row;
+    std::size_t c = 0;
+
+    while (r < rows && c < cols) {
+      sum += matrix[r * cols + c];
+      ++r;
+      ++c;
+    }
+
+    if (!has_diagonal || sum < min_sum) {
+      min_sum = sum;
+      has_diagonal = true;
+    }
+  }
+
+  std::size_t best_column = 0;
+  std::size_t best_length = 0;
+
+  for (std::size_t c = 0; c < cols; ++c) {
+    std::size_t current_length = 1;
+
+    if (rows > 0 && current_length > best_length) {
+      best_length = current_length;
+      best_column = c + 1;
+    }
+
+    for (std::size_t r = 1; r < rows; ++r) {
+      if (matrix[r * cols + c] == matrix[(r - 1) * cols + c]) {
+        ++current_length;
+      } else {
+        current_length = 1;
+      }
+
+      if (current_length > best_length) {
+        best_length = current_length;
+        best_column = c + 1;
+      }
+    }
+  }
+
+  if (!has_diagonal) {
+    min_sum = 0;
+  }
+
+  output << min_sum << '\n';
+  output << best_column << '\n';
+
+  return output.good();
 }
 
-int main(int argc, char* argv[])
-{
-    if (argc != 4)
-    {
-        std::cerr << "Error: expected 3 arguments\n";
-        return 1;
+bool run(std::istream &input, std::ostream &output, int mode) {
+  long long rows_input = 0;
+  long long cols_input = 0;
+
+  if (!(input >> rows_input >> cols_input) || rows_input < 0 ||
+      cols_input < 0) {
+    return false;
+  }
+
+  const std::size_t rows = static_cast<std::size_t>(rows_input);
+  const std::size_t cols = static_cast<std::size_t>(cols_input);
+
+  if (cols != 0 && rows > std::numeric_limits<std::size_t>::max() / cols) {
+    return false;
+  }
+
+  const std::size_t size = rows * cols;
+
+  if (mode == STATIC_MODE) {
+    if (size > MAX_SIZE) {
+      return false;
     }
 
-    int mode = 0;
+    int matrix[MAX_SIZE];
+    return processMatrix(input, output, matrix, rows, cols);
+  }
 
-    if (argv[1][0] == '1' && argv[1][1] == '\0')
-    {
-        mode = 1;
-    }
-    else if (argv[1][0] == '2' && argv[1][1] == '\0')
-    {
-        mode = 2;
-    }
-    else
-    {
-        std::cerr << "Error: mode must be 1 or 2\n";
-        return 1;
-    }
+  if (mode == DYNAMIC_MODE) {
+    int *const matrix = new int[size];
 
-    std::ifstream input(argv[2]);
+    const bool result = processMatrix(input, output, matrix, rows, cols);
 
-    if (!input)
-    {
-        std::cerr << "Error cannot open input file\n";
-        return 1;
-    }
+    delete[] matrix;
 
-    std::ofstream output(argv[3]);
+    return result;
+  }
 
-    if (!output)
-    {
-        std::cerr << "Error: cannot open output file\n";
-        return 1;
-    }
+  return false;
+}
+} // namespace aristov
 
-    if (!aristov::run(input, output, mode))
-    {
-        std::cerr << "Error: invalid matrix or processing failed\n";
-        return 2;
-    }
+int main(int argc, char *argv[]) {
+  if (argc != aristov::ARGUMENT_COUNT) {
+    std::cerr << "Error: expected 3 arguments\n";
+    return 1;
+  }
 
-    return 0;
+  int mode = 0;
+  if (argv[1][0] == '1' && argv[1][1] == '\0') {
+    mode = aristov::STATIC_MODE;
+  } else if (argv[1][0] == '2' && argv[1][1] == '\0') {
+    mode = aristov::DYNAMIC_MODE;
+  } else {
+    std::cerr << "Error: mode must be 1 or 2\n";
+    return 1;
+  }
+
+  std::ifstream input(argv[aristov::INPUT_FILE_INDEX]);
+
+  if (!input) {
+    std::cerr << "Error cannot open input file\n";
+    return 1;
+  }
+
+  std::ofstream output(argv[aristov::OUTPUT_FILE_INDEX]);
+  if (!output) {
+    std::cerr << "Error: cannot open output file\n";
+    return 1;
+  }
+
+  if (!aristov::run(input, output, mode)) {
+    std::cerr << "Error: invalid matrix or processing failed\n";
+    return aristov::PROCESSING_ERROR;
+  }
+
+  return 0;
 }
