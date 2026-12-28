@@ -114,6 +114,13 @@ namespace stamboliyski
       std::cout << arr_one << "\n";
     }
   }
+  void freeAll(char *str_one, char *str_two, char *bigarr, char *numarr)
+  {
+    free(str_one);
+    free(str_two);
+    free(bigarr);
+    free(numarr);
+  }
 }
 
 int main()
@@ -123,14 +130,16 @@ int main()
   size_t size_one = 0;
   char *str_two = nullptr;
   size_t size_two = 0;
+  char *bigarr = nullptr;
+  char *numarr = nullptr;
   if ((!stamboliyski::inputn_str(str_one, size_one)) || (!stamboliyski::inputn_str(str_two, size_two)))
   {
+    std::cerr << "Input error or bad alloc\n";
+    stamboliyski::freeAll(str_one, str_two, bigarr, numarr);
     return bad_aloc_err;
   }
   std::cout << str_one << "\n"
             << str_two << "\n";
-  char *bigarr = nullptr;
-  char *numarr = nullptr;
   bool bad_alloc_check = false;
   try
   {
@@ -152,15 +161,9 @@ int main()
   }
   if (bad_alloc_check == true)
   {
-    free(bigarr);
-    free(numarr);
-    free(str_one);
-    free(str_two);
+    stamboliyski::freeAll(str_one, str_two, bigarr, numarr);
     return bad_aloc_err;
   }
-  free(bigarr);
-  free(numarr);
-  free(str_one);
-  free(str_two);
+  stamboliyski::freeAll(str_one, str_two, bigarr, numarr);
   return 0;
 }
