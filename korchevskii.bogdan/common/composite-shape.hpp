@@ -3,7 +3,7 @@
 
 #include <cstddef>
 
-#include <shape.hpp>
+#include "shape.hpp"
 
 namespace korchevskii
 {

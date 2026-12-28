@@ -3,13 +3,12 @@
 #include <iostream>
 
 #include <base-types.hpp>
+#include <composite-shape.hpp>
 #include <demo.hpp>
 #include <diamond.hpp>
 #include <rectangle.hpp>
 #include <regular.hpp>
 #include <shape.hpp>
-
-#include "composite-shape.hpp"
 
 int main()
 {
