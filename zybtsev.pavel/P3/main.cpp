@@ -166,7 +166,7 @@ int main(int argc, char* argv[])
       matrix = new long long[n];
       visited = new bool[n];
     }
-    if (!zybtsev::read_matrix(fin, matrix, total))
+    if (!zybtsev::readMatrix(fin, matrix, total))
     {
       if (num == 2)
       {
@@ -175,8 +175,8 @@ int main(int argc, char* argv[])
       }
       return zybtsev::exit_invalid_input;
     }
-    const long long min_sum = zybtsev::min_anti_diagonal_sum(matrix, rows, cols);
-    zybtsev::spiral_process(matrix, visited, rows, cols, total);
+    const long long min_sum = zybtsev::minAntiDiagonalSum(matrix, rows, cols);
+    zybtsev::spiralProcess(matrix, visited, rows, cols, total);
     std::ofstream fout(argv[3]);
     if (!fout)
     {
