@@ -95,3 +95,9 @@ int main()
     return EXIT_OVEREXC;
   }
 }
+namespace zybtsev
+{
+  constexpr int EXIT_OK = 0;
+  constexpr int EXIT_INVALID_INPUT = 1;
+  constexpr int EXIT_OVERFLOW = 2;
+  constexpr int EXIT_OVEREXC = 3;
