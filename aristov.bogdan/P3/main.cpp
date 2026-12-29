@@ -10,7 +10,8 @@ namespace aristov {
   constexpr int INPUT_FILE_INDEX = 2;
   constexpr int OUTPUT_FILE_INDEX = 3;
   constexpr int PROCESSING_ERROR = 2;
-  const std::size_t MAX_SIZE = 10000;
+  constexpr int ERROR_EXIT_CODE = 1;
+  constexpr std::size_t MAX_SIZE = 10000;
 
   bool processMatrix(std::istream &input, std::ostream &output, int *const matrix, std::size_t rows, std::size_t cols)
   {
@@ -92,6 +93,30 @@ namespace aristov {
     return output.good();
   }
 
+  bool runStatic(std::istream &input, std::ostream &output, std::size_t rows, std::size_t cols)
+  {
+    const std::size_t size = rows * cols;
+
+    if (size > MAX_SIZE) {
+      return false;
+    }
+
+    int matrix[MAX_SIZE];
+    return processMatrix(input, output, matrix, rows, cols);
+  }
+
+  bool runDynamic(std::istream &input, std::ostream &output, std::size_t rows, std::size_t cols)
+  {
+    const std::size_t size = rows * cols;
+    int *const matrix = new int[size];
+
+    const bool result = processMatrix(input, output, matrix, rows, cols);
+
+    delete[] matrix;
+
+    return result;
+  }
+
   bool run(std::istream &input, std::ostream &output, int mode)
   {
     long long rows_input = 0;
@@ -108,25 +133,12 @@ namespace aristov {
       return false;
     }
 
-    const std::size_t size = rows * cols;
-
     if (mode == STATIC_MODE) {
-      if (size > MAX_SIZE) {
-        return false;
-      }
-
-      int matrix[MAX_SIZE];
-      return processMatrix(input, output, matrix, rows, cols);
+      return runStatic(input, output, rows, cols);
     }
 
     if (mode == DYNAMIC_MODE) {
-      int *const matrix = new int[size];
-
-      const bool result = processMatrix(input, output, matrix, rows, cols);
-
-      delete[] matrix;
-
-      return result;
+      return runDynamic(input, output, rows, cols);
     }
 
     return false;
@@ -137,7 +149,7 @@ int main(int argc, char *argv[])
 {
   if (argc != aristov::ARGUMENT_COUNT) {
     std::cerr << "Error: expected 3 arguments\n";
-    return 1;
+    return aristov::ERROR_EXIT_CODE;
   }
 
   int mode = 0;
@@ -147,20 +159,20 @@ int main(int argc, char *argv[])
     mode = aristov::DYNAMIC_MODE;
   } else {
     std::cerr << "Error: mode must be 1 or 2\n";
-    return 1;
+    return aristov::ERROR_EXIT_CODE;
   }
 
   std::ifstream input(argv[aristov::INPUT_FILE_INDEX]);
 
   if (!input) {
     std::cerr << "Error cannot open input file\n";
-    return 1;
+    return aristov::ERROR_EXIT_CODE;
   }
 
   std::ofstream output(argv[aristov::OUTPUT_FILE_INDEX]);
   if (!output) {
     std::cerr << "Error: cannot open output file\n";
-    return 1;
+    return aristov::ERROR_EXIT_CODE;
   }
 
   if (!aristov::run(input, output, mode)) {
