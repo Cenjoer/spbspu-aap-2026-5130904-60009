@@ -16,7 +16,9 @@ namespace shulzhenko
     Shape *clone() const override;
 
   private:
-    rectangle_t frame_;
+    double radius_x_;
+    double radius_y_;
+    point_t pos_;
   };
 }
 

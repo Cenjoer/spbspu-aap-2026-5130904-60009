@@ -4,7 +4,9 @@
 namespace shulzhenko
 {
   Rectangle::Rectangle(double width, double height, const point_t &center):
-    frame_{width, height, center}
+    pos_(center),
+    width_(width),
+    height_(height)
   {
     if (width <= 0.0 || height <= 0.0)
     {
@@ -14,23 +16,23 @@ namespace shulzhenko
 
   double Rectangle::getArea() const
   {
-    return frame_.width * frame_.height;
+    return width_ * height_;
   }
 
   rectangle_t Rectangle::getFrameRect() const
   {
-    return frame_;
+    return {width_, height_, pos_};
   }
 
   void Rectangle::move(const point_t &pos)
   {
-    frame_.pos = pos;
+    pos_ = pos;
   }
 
   void Rectangle::move(double dx, double dy)
   {
-    frame_.pos.x += dx;
-    frame_.pos.y += dy;
+    pos_.x += dx;
+    pos_.y += dy;
   }
 
   void Rectangle::scale(double factor)
@@ -39,8 +41,8 @@ namespace shulzhenko
     {
       throw std::invalid_argument("Invalid scale factor");
     }
-    frame_.width *= factor;
-    frame_.height *= factor;
+    width_ *= factor;
+    height_ *= factor;
   }
 
   Shape *Rectangle::clone() const

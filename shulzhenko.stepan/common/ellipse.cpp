@@ -7,7 +7,9 @@ namespace shulzhenko
   constexpr double pi = 3.14159265;
 
   Ellipse::Ellipse(double radius_x, double radius_y, const point_t &center):
-    frame_{2 * radius_x, 2 * radius_y, center}
+    radius_x_(radius_x),
+    radius_y_(radius_y),
+    pos_(center)
   {
     if (radius_x <= 0.0 || radius_y <= 0.0)
     {
@@ -17,23 +19,23 @@ namespace shulzhenko
 
   double Ellipse::getArea() const
   {
-    return pi * (frame_.width / 2) * (frame_.height / 2);
+    return pi * radius_x_ * radius_y_;
   }
 
   rectangle_t Ellipse::getFrameRect() const
   {
-    return frame_;
+    return {2 * radius_x_, 2 * radius_y_, pos_};
   }
 
   void Ellipse::move(const point_t &pos)
   {
-    frame_.pos = pos;
+    pos_ = pos;
   }
 
   void Ellipse::move(double dx, double dy)
   {
-    frame_.pos.x += dx;
-    frame_.pos.y += dy;
+    pos_.x += dx;
+    pos_.y += dy;
   }
 
   void Ellipse::scale(double factor)
@@ -42,8 +44,8 @@ namespace shulzhenko
     {
       throw std::invalid_argument("Invalid scale factor");
     }
-    frame_.width *= factor;
-    frame_.height *= factor;
+    radius_x_ *= factor;
+    radius_y_ *= factor;
   }
 
   Shape *Ellipse::clone() const
