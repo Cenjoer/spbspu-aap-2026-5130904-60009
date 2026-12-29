@@ -13,14 +13,8 @@ namespace aristov {
   constexpr int ERROR_EXIT_CODE = 1;
   constexpr std::size_t MAX_SIZE = 10000;
 
-  bool processMatrix(std::istream &input, std::ostream &output, int *const matrix, std::size_t rows, std::size_t cols)
+  long long findMinSumSdg(const int *const matrix, std::size_t rows, std::size_t cols)
   {
-    for (std::size_t i = 0; i < rows * cols; ++i) {
-      if (!(input >> matrix[i])) {
-        return false;
-      }
-    }
-
     long long min_sum = 0;
     bool has_diagonal = false;
 
@@ -58,6 +52,11 @@ namespace aristov {
       }
     }
 
+    return min_sum;
+  }
+
+  std::size_t findNumColLsr(const int *const matrix, std::size_t rows, std::size_t cols)
+  {
     std::size_t best_column = 0;
     std::size_t best_length = 0;
 
@@ -83,12 +82,19 @@ namespace aristov {
       }
     }
 
-    if (!has_diagonal) {
-      min_sum = 0;
+    return best_column;
+  }
+
+  bool processMatrix(std::istream &input, std::ostream &output, int *const matrix, std::size_t rows, std::size_t cols)
+  {
+    for (std::size_t i = 0; i < rows * cols; ++i) {
+      if (!(input >> matrix[i])) {
+        return false;
+      }
     }
 
-    output << min_sum << '\n';
-    output << best_column << '\n';
+    output << findMinSumSdg(matrix, rows, cols) << '\n';
+    output << findNumColLsr(matrix, rows, cols) << '\n';
 
     return output.good();
   }
