@@ -1,5 +1,4 @@
 #include <cstddef>
-#include <cstdlib>
 #include <iostream>
 #include <stdexcept>
 
@@ -29,6 +28,8 @@ namespace vezovsky
   const double square2X = -2.0;
   const double square2Y = -6.0;
   const double square2Side = 1.0;
+  const int successCode = 0;
+  const int errorCode = 1;
 
   rectangle_t getTotalFrame(const Shape *const *shapes, size_t n)
   {
@@ -130,7 +131,7 @@ int main()
     {
       delete shapes[i];
     }
-    return EXIT_FAILURE;
+    return vezovsky::errorCode;
   }
 
   std::cout << "--- Before scaling ---\n";
@@ -146,10 +147,10 @@ int main()
     {
       delete shapes[i];
     }
-    return EXIT_FAILURE;
+    return vezovsky::errorCode;
   }
 
-  int result = EXIT_SUCCESS;
+  int result = vezovsky::successCode;
   try
   {
     vezovsky::scaleAll(shapes, n, p, k);
@@ -159,7 +160,7 @@ int main()
   catch (const std::exception &e)
   {
     std::cerr << "Error: " << e.what() << "\n";
-    result = EXIT_FAILURE;
+    result = vezovsky::errorCode;
   }
 
   for (size_t i = 0; i < n; i++)
