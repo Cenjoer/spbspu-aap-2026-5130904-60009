@@ -4,7 +4,6 @@
 #include <stdexcept>
 #include <cstddef>
 #include <new>
-#include <memory>
 
 namespace zybtsev
 {
@@ -63,7 +62,7 @@ namespace zybtsev
     long long r = static_cast< long long >(rows) - 1, c = 0;
     int dir = 0;
     matrix[static_cast< size_t >(r) * cols + static_cast< size_t >(c)] -= 1;
-    visited[static_cast< size_t >(r) * cols + static_cast< size_t >(c)] = true;
+    visited[static_cast< size_t >(r) * cols + static_cast< size_t>(c)] = true;
     size_t count = 1;
     long long dec = 2;
     while (count < total)
@@ -199,9 +198,32 @@ int main(int argc, char* argv[])
     else if (num == zybtsev::heap_mode)
     {
       const size_t n = (total > 0) ? total : 1;
-      const std::unique_ptr< long long[] > matrix(new long long[n]);
-      const std::unique_ptr< bool[] > visited(new bool[n]);
-      return process(matrix.get(), visited.get());
+      long long* matrix = new long long[n];
+      bool* visited = nullptr;
+      try
+      {
+        visited = new bool[n];
+      }
+      catch (...)
+      {
+        delete[] matrix;
+        throw;
+      }
+
+      int result = zybtsev::exit_ok;
+      try
+      {
+        result = process(matrix, visited);
+      }
+      catch (...)
+      {
+        delete[] visited;
+        delete[] matrix;
+        throw;
+      }
+      delete[] visited;
+      delete[] matrix;
+      return result;
     }
     return zybtsev::exit_invalid_input;
   }
