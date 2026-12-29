@@ -85,7 +85,7 @@ namespace stamboliyski
   size_t countNumbersInStr(const char *arr)
   {
     const char *const nums = {"0123456789"};
-    size_t size_nums_array = 10;
+    const size_t size_nums_array = 10;
     size_t count = 0;
     for (size_t i = 0; i < getLen(arr); i++)
     {
@@ -105,7 +105,7 @@ namespace stamboliyski
     const size_t size_two = getLen(arr_two);
     const char *const nums = {"0123456789"};
     const size_t size_nums_array = 10;
-    size_t count = countNumbersInStr(arr_two);
+    const size_t count = countNumbersInStr(arr_two);
     if (count > 0)
     {
       size_t index = 0;
