@@ -1,11 +1,11 @@
 #include <iostream>
 #include <stdexcept>
 
-#include "common/base_types.hpp"
-#include "common/rectangle.hpp"
-#include "common/rubber.hpp"
-#include "common/shape.hpp"
-#include "common/xquare.hpp"
+#include "../common/base_types.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/rubber.hpp"
+#include "../common/shape.hpp"
+#include "../common/xquare.hpp"
 
 namespace stamboliyski
 {
