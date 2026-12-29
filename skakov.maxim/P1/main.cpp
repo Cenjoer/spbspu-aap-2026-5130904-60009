@@ -1,35 +1,35 @@
 #include <iostream>
 #include <limits>
 
-bool inputNumber(int& value)
-{
-  return static_cast< bool >(std::cin >> value);
-}
+namespace skakov {
+  const int input_error_code = 1;
+  const int second_max_error_code = 2;
 
-bool isSignChanged(int& prev, int& current)
-{
-  return (prev > 0) != (current > 0);
-}
-
-bool isSecondMaxDefined(unsigned long long n)
-{
-  return n >= 2;
-}
-
-void subMax(int& value, int& prev_max, int& current_max)
-{
-  if (value > current_max) {
-    prev_max = current_max;
-    current_max = value;
-  } else if (value > prev_max) {
-    prev_max = value;
+  bool isSignChanged(int prev, int current)
+  {
+    return (prev > 0) != (current > 0);
   }
-}
 
-void sgnChg(int& prev, int& current, unsigned long long& count)
-{
-  if (isSignChanged(prev, current)) {
-    ++count;
+  bool isSecondMaxDefined(unsigned long long n)
+  {
+    return n >= 2;
+  }
+
+  void subMax(int value, int& prev_max, int& current_max)
+  {
+    if (value > current_max) {
+      prev_max = current_max;
+      current_max = value;
+    } else if (value > prev_max) {
+      prev_max = value;
+    }
+  }
+
+  void sgnChg(int prev, int current, unsigned long long& count)
+  {
+    if (isSignChanged(prev, current)) {
+      ++count;
+    }
   }
 }
 
@@ -40,28 +40,28 @@ int main()
   int prev_max = min_int, current_max = min_int;
   unsigned long long count = 0;
   unsigned long long n = 0;
-  while (true) {
-    prev = current;
-    if (!inputNumber(current)) {
-      std::cerr << "Error: input is not a valid sequence\n";
-      return 1;
-    }
-    if (current == 0) {
-      int exitcode = 0;
-      if (isSecondMaxDefined(n)) {
-        std::cout << prev_max << '\n';
-      } else {
-        std::cerr << "Error: cannot calculate second maximum\n";
-        exitcode = 2;
-      }
-      std::cout << count << '\n';
-      return exitcode;
-    }
-    subMax(current, prev_max, current_max);
+
+  while (std::cin >> current && current != 0) {
+    skakov::subMax(current, prev_max, current_max);
     if (n > 0) {
-      sgnChg(prev, current, count);
+      skakov::sgnChg(prev, current, count);
     }
+    prev = current;
     ++n;
   }
-}
 
+  if (!std::cin) {
+    std::cerr << "Error: input is not a valid sequence\n";
+    return skakov::input_error_code;
+  }
+
+  int exitcode = 0;
+  if (skakov::isSecondMaxDefined(n)) {
+    std::cout << prev_max << '\n';
+  } else {
+    std::cerr << "Error: cannot calculate second maximum\n";
+    exitcode = skakov::second_max_error_code;
+  }
+  std::cout << count << '\n';
+  return exitcode;
+}
