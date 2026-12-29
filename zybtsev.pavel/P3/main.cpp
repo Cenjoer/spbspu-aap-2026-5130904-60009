@@ -198,7 +198,7 @@ int main(int argc, char* argv[])
     else if (num == zybtsev::heap_mode)
     {
       const size_t n = (total > 0) ? total : 1;
-      long long* matrix = new long long[n];
+      long long* const matrix = new long long[n];
       bool* visited = nullptr;
       try
       {
