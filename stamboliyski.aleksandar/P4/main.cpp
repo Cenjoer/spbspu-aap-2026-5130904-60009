@@ -57,7 +57,7 @@ namespace stamboliyski
     (*index)++;
   }
 
-  void taskUniTwo(const char *arr_one, const char *arr_two, char **bigar)
+  void taskUniTwo(const char *arr_one, const char *arr_two, char **bigar) noexcept
   {
     const size_t size_one = getLen(arr_one);
     const size_t size_two = getLen(arr_two);
@@ -65,11 +65,6 @@ namespace stamboliyski
     if (size_two > higher)
     {
       higher = size_two;
-    }
-    *bigar = static_cast< char * >(malloc(size_one + size_two + 1));
-    if (*bigar == nullptr)
-    {
-      throw std::bad_alloc();
     }
     size_t index = 0;
     for (size_t i = 0; i < higher; i++)
@@ -87,29 +82,32 @@ namespace stamboliyski
     std::cout << *bigar << "\n";
   }
 
-  void taskDgtSnd(const char *arr_one, const char *arr_two, char **numarr)
+  size_t countNumbersInStr(const char *arr)
   {
-    const size_t size_two = getLen(arr_two);
     const char *const nums = {"0123456789"};
-    const size_t size_nums_array = 10;
+    size_t size_nums_array = 10;
     size_t count = 0;
-    for (size_t i = 0; i < size_two; i++)
+    for (size_t i = 0; i < getLen(arr); i++)
     {
       for (size_t j = 0; j < size_nums_array; j++)
       {
-        if (arr_two[i] == nums[j])
+        if (arr[i] == nums[j])
         {
           count++;
         }
       }
     }
+    return count;
+  }
+
+  void taskDgtSnd(const char *arr_one, const char *arr_two, char **numarr) noexcept
+  {
+    const size_t size_two = getLen(arr_two);
+    const char *const nums = {"0123456789"};
+    const size_t size_nums_array = 10;
+    size_t count = countNumbersInStr(arr_two);
     if (count > 0)
     {
-      *numarr = static_cast< char * >(malloc(count + 1));
-      if (*numarr == nullptr)
-      {
-        throw std::bad_alloc();
-      }
       size_t index = 0;
       for (size_t i = 0; i < size_two; i++)
       {
@@ -154,24 +152,19 @@ int main()
   std::cout << str_one << "\n";
   std::cout << str_two << "\n";
   bool bad_alloc_check = false;
-  try
-  {
-    stamboliyski::taskUniTwo(str_one, str_two, &bigarr);
-  }
-  catch (const std::bad_alloc &e)
-  {
-    std::cerr << "Bad alloc at task uni two \n";
-    bad_alloc_check = true;
-  }
-  try
-  {
-    stamboliyski::taskDgtSnd(str_one, str_two, &numarr);
-  }
-  catch (const std::bad_alloc &e)
+  bigarr = static_cast< char * >(malloc(stamboliyski::getLen(str_one) + stamboliyski::getLen(str_two) + 1));
+  numarr = static_cast< char * >(malloc(stamboliyski::countNumbersInStr(str_two) + 1));
+  if (bigarr == nullptr || numarr == nullptr)
   {
     std::cerr << "Bad alloc at dgt snd \n";
     bad_alloc_check = true;
   }
+  if (bad_alloc_check != true)
+  {
+    stamboliyski::taskUniTwo(str_one, str_two, &bigarr);
+    stamboliyski::taskDgtSnd(str_one, str_two, &numarr);
+  }
+
   if (bad_alloc_check == true)
   {
     stamboliyski::freeAll(str_one, str_two, bigarr, numarr);
