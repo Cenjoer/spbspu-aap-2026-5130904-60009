@@ -1,4 +1,6 @@
-#pragma once
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
+
 #include "shape.hpp"
 #include "base_types.hpp"
 
@@ -15,3 +17,5 @@ public:
   void move(double x, double y, int mode) override;
   void scale(double scale) override;
 };
+
+#endif

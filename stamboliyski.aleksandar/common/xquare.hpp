@@ -1,4 +1,6 @@
-#pragma once
+#ifndef XQUARE_HPP
+#define XQUARE_HPP
+
 #include "shape.hpp"
 
 class Xquare : public Shape
@@ -16,3 +18,5 @@ public:
   void move(double x, double y, int mode) override;
   void scale(double scale) override;
 };
+
+#endif

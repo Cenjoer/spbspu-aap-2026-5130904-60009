@@ -1,4 +1,6 @@
-#pragma once
+#ifndef RUBBER_HPP
+#define RUBBER_HPP
+
 #include "shape.hpp"
 
 class Rubber : public Shape
@@ -19,3 +21,5 @@ public:
   void move(double x, double y, int mode) override;
   void scale(double scale) override;
 };
+
+#endif
