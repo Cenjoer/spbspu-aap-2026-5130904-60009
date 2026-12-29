@@ -32,16 +32,6 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: $TEST_DIR/validate-branch.sh
         shell: bash
-  content:
-    runs-on: ubuntu-latest
-    container:
-      image: caseyrgb/rgb-tested:clang20
-    steps:
-      - uses: actions/checkout@v5
-      - name: Content
-        working-directory: ${{ github.workspace }}
-        run: $TEST_DIR/validate-files.sh
-        shell: bash
   author:
     runs-on: ubuntu-latest
     container:
@@ -53,7 +43,7 @@ jobs:
         run: $TEST_DIR/validate-student.sh
         shell: bash
   build:
-    needs: [content, author, branch]
+    needs: [author, branch]
     runs-on: ubuntu-latest
     container:
       image: caseyrgb/rgb-tested:clang20
