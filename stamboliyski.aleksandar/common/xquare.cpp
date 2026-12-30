@@ -1,11 +1,11 @@
 #include "xquare.hpp"
 #include <cmath>
 
-Xquare::Xquare(double side, double posX, double posY)
+Xquare::Xquare(double side, double pos_x, double pos_y)
 {
   side_ = side;
-  posX_ = posX;
-  posY_ = posY;
+  pos_x_ = pos_x;
+  pos_y_ = pos_y;
 }
 double Xquare::getArea() const
 {
@@ -13,21 +13,21 @@ double Xquare::getArea() const
 }
 rectangle_t Xquare::getFrameRect() const
 {
-  double rec_side = side_ * std::sqrt(2);
-  rectangle_t rect = {rec_side, rec_side, {posX_, posY_}};
+  const double rec_side = side_ * std::sqrt(2);
+  rectangle_t rect = {rec_side, rec_side, {pos_x_, pos_y_}};
   return rect;
 }
 void Xquare::move(double x, double y, int mode)
 {
   if (mode == 0)
   {
-    posX_ = x;
-    posY_ = y;
+    pos_x_ = x;
+    pos_y_ = y;
   }
   else
   {
-    posX_ += x;
-    posY_ += y;
+    pos_x_ += x;
+    pos_y_ += y;
   }
 }
 void Xquare::scale(double scale)

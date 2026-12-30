@@ -10,7 +10,7 @@ private:
   rectangle_t rectangle_;
 
 public:
-  explicit Rectangle(double width, double height, double posX, double posY);
+  explicit Rectangle(double width, double height, double pos_x, double pos_y);
   ~Rectangle() override = default;
   double getArea() const override;
   rectangle_t getFrameRect() const override;
