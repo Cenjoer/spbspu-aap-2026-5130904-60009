@@ -1,76 +1,107 @@
+#include <cstddef>
+#include <cstring>
 #include <iostream>
+#include <new>
 
 namespace aristov {
+  char * replaceSym(char * dest, const char * src, char from, char to)
+  {
+    std::size_t i = 0;
+    for (; src[i] != '\0'; ++i) {
+      dest[i] = (src[i] == from) ? to : src[i];
+    }
+    dest[i] = '\0';
+    return dest;
+  }
 
-int run() {
-    using namespace std;
+  char * uniTwo(char * dest, const char * first, const char * second)
+  {
+    std::size_t i = 0;
+    std::size_t j = 0;
+    std::size_t k = 0;
+    while (first[i] != '\0' && second[j] != '\0') {
+      dest[k++] = first[i++];
+      dest[k++] = second[j++];
+    }
+    while (first[i] != '\0') {
+      dest[k++] = first[i++];
+    }
+    while (second[j] != '\0') {
+      dest[k++] = second[j++];
+    }
+    dest[k] = '\0';
+    return dest;
+  }
 
-    long long* data = nullptr;
-    size_t size = 0;
-    size_t capacity = 0;
-    long long num;
-    bool zero_seen = false;
-
-    while (cin >> num) {
-        if (num == 0) {
-            zero_seen = true;
-            break;
+  char * readLine(std::istream & in)
+  {
+    const std::size_t initial_capacity = 16;
+    const std::size_t growth_factor = 2;
+    std::size_t capacity = initial_capacity;
+    std::size_t size = 0;
+    char * buf = new (std::nothrow) char[capacity];
+    if (!buf) {
+      return nullptr;
+    }
+    char c = '\0';
+    in >> std::noskipws;
+    while (in >> c && c != '\n') {
+      if (size + 1 >= capacity) {
+        const std::size_t new_capacity = capacity * growth_factor;
+        char * const bigger = new (std::nothrow) char[new_capacity];
+        if (!bigger) {
+          delete[] buf;
+          in >> std::skipws;
+          return nullptr;
         }
-
-        if (size == capacity) {
-            size_t new_capacity = capacity == 0 ? 16 : capacity * 2;
-            long long* new_data = new long long[new_capacity];
-            for (size_t i = 0; i < size; ++i) {
-                new_data[i] = data[i];
-            }
-            delete[] data;
-            data = new_data;
-            capacity = new_capacity;
-        }
-        data[size++] = num;
+        std::memcpy(bigger, buf, size);
+        delete[] buf;
+        buf = bigger;
+        capacity = new_capacity;
+      }
+      buf[size++] = c;
     }
-
-    if (!zero_seen) {
-        delete[] data;
-        cerr << "Invalid input\n";
-        return 1;
-    }
-
-    if (size == 0) {
-        delete[] data;
-        cout << 0 << '\n';
-        cerr << "Sequence is too short\n";
-        return 2;
-    }
-
-    // GRT-LSS (задача 10)
-    int grt_lss = 0;
-    for (size_t i = 1; i + 1 < size; ++i) {
-        if (data[i] < data[i - 1] && data[i] > data[i + 1]) {
-            ++grt_lss;
-        }
-    }
-
-    // AFT-MAX (задача 12)
-    long long max_val = data[0];
-    size_t max_pos = 0;
-    for (size_t i = 1; i < size; ++i) {
-        if (data[i] > max_val) {
-            max_val = data[i];
-            max_pos = i;
-        }
-    }
-    int aft_max = static_cast<int>(size - max_pos - 1);
-
-    cout << grt_lss << '\n';
-    cout << aft_max << '\n';
-
-    delete[] data;
-    return 0;
+    in >> std::skipws;
+    buf[size] = '\0';
+    return buf;
+  }
 }
 
-}
+int main()
+{
+  const char * const second_literal = "def ";
+  const char from = 'c';
+  const char to = 'b';
 
-int main() {
-    return aristov::run();
+  char * const input = aristov::readLine(std::cin);
+  if (!input) {
+    std::cerr << "Error: not enough memory\n";
+    return 1;
+  }
+
+  const std::size_t len1 = std::strlen(input);
+  if (len1 == 0 && std::cin.fail()) {
+    std::cerr << "Error: empty input\n";
+    delete[] input;
+    return 1;
+  }
+  const std::size_t len2 = std::strlen(second_literal);
+
+  char * const result10 = new (std::nothrow) char[len1 + 1];
+  char * const result12 = new (std::nothrow) char[len1 + len2 + 1];
+  if (!result10 || !result12) {
+    std::cerr << "Error: not enough memory\n";
+    delete[] input;
+    delete[] result10;
+    delete[] result12;
+    return 1;
+  }
+
+  std::cout << aristov::replaceSym(result10, input, from, to) << "\n";
+  std::cout << aristov::uniTwo(result12, input, second_literal) << "\n";
+
+  delete[] input;
+  delete[] result10;
+  delete[] result12;
+  return 0;
 }
