@@ -2,29 +2,29 @@
 #include <stdexcept>
 #include "rubber.hpp"
 
-stamboliyski::Rubber::Rubber(double in_c_rad, double out_c_rad, double in_c_px, double in_c_py, double out_c_px, double out_c_py)
+stamboliyski::Rubber::Rubber(double ic_rad, double oc_rad, double ic_px, double ic_py, double oc_px, double oc_py)
 {
-  if (in_c_rad <= 0 || out_c_rad <= 0)
+  if (ic_rad <= 0 || oc_rad <= 0)
   {
     throw std::invalid_argument("Invalid radius value");
   }
-  const double in_out_posx_diff = out_c_px - in_c_px;
-  const double in_out_posy_diff = out_c_py - in_c_py;
+  const double in_out_posx_diff = oc_px - ic_px;
+  const double in_out_posy_diff = oc_py - ic_py;
   const double vector_lenght = std::sqrt(in_out_posx_diff * in_out_posx_diff + in_out_posy_diff * in_out_posy_diff);
-  if (in_c_rad + vector_lenght >= out_c_rad)
+  if (ic_rad + vector_lenght >= oc_rad)
   {
     throw std::invalid_argument("Inner circle exceeds the confines of the outer one");
   }
-  inn_circ_rad_ = in_c_rad;
-  out_circ_rad_ = out_c_rad;
-  inn_circ_posx_ = in_c_px;
-  inn_circ_posy_ = in_c_py;
-  out_circ_posx_ = out_c_px;
-  out_circ_posy_ = out_c_py;
+  inn_circ_rad_ = ic_rad;
+  out_circ_rad_ = oc_rad;
+  inn_circ_posx_ = ic_px;
+  inn_circ_posy_ = ic_py;
+  out_circ_posx_ = oc_px;
+  out_circ_posy_ = oc_py;
 }
 double stamboliyski::Rubber::getArea() const
 {
-  return pi_ * out_circ_rad_ * out_circ_rad_ - pi_ * inn_circ_rad_ * inn_circ_rad_;
+  return pi * out_circ_rad_ * out_circ_rad_ - pi * inn_circ_rad_ * inn_circ_rad_;
 }
 stamboliyski::rectangle_t stamboliyski::Rubber::getFrameRect() const
 {
