@@ -5,8 +5,7 @@
 #include <stdexcept>
 #include <new>
 
-namespace zybtsev
-{
+namespace zybtsev {
   constexpr int exit_ok = 0;
   constexpr int exit_invalid_input = 1;
   constexpr int exit_overflow = 2;
