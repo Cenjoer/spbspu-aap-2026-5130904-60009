@@ -28,14 +28,11 @@ namespace zybtsev
     const rectangle_t frame = shape.getFrameRect();
 
     std::cout << "Area: " << shape.getArea() << '\n';
-    std::cout << "Frame rectangle: "
-              << frame.width << " x " << frame.height << '\n';
-    std::cout << "Center: ("
-              << frame.pos.x << ", " << frame.pos.y << ")\n";
+    std::cout << "Frame rectangle: " << frame.width << " x " << frame.height << '\n';
+    std::cout << "Center: (" << frame.pos.x << ", " << frame.pos.y << ")\n";
   }
 
-  void scaleShapes(Shape** shapes, std::size_t count,
-                   point_t point, double factor)
+  void scaleShapes(Shape** shapes, std::size_t count, point_t point, double factor)
   {
     for (std::size_t i = 0; i < count; ++i)
     {
@@ -63,7 +60,7 @@ int main()
     zybtsev::Ellipse ellipse1({two, two}, three, two);
     zybtsev::Ellipse ellipse2({-three, four}, two, half);
 
-    zybtsev::Shape* shapes[] = { &rectangle1, &rectangle2, &ring1, &ring2, &ellipse1, &ellipse2};
+    zybtsev::Shape* shapes[] = {&rectangle1, &rectangle2, &ring1, &ring2, &ellipse1, &ellipse2};
 
     const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
