@@ -1,4 +1,3 @@
-```cpp
 #include "../common/rectangle.hpp"
 #include "../common/ellipse.hpp"
 #include "../common/ring.hpp"
