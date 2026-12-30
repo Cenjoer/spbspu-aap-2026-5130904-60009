@@ -91,10 +91,24 @@ namespace stamboliyski
       shapes[i]->move(dx, dy, 0);
     }
   }
+  void cleanUp(stamboliyski::Shape **shapes, const size_t arr_size)
+  {
+    if (shapes != nullptr)
+    {
+      for (size_t i = 0; i < arr_size; ++i)
+      {
+        delete shapes[i];
+      }
+      delete[] shapes;
+    }
+  }
 }
 
 int main()
 {
+  const int err_code_one = 1;
+  const int err_code_two = 1;
+
   const size_t arr_size = 3;
   const double one = 5;
   const double two = 7;
@@ -104,13 +118,23 @@ int main()
   const double six = 2;
   const double seven = -5;
   const double eig = -6;
-  Shape **const shapes = new Shape *[arr_size];
-  shapes[0] = new Rectangle(one, two, three, three);
-  shapes[1] = new Xquare(four, five, six);
-  shapes[2] = new Rubber(six, one, six, seven, three, eig);
-
+  stamboliyski::Shape **shapes = nullptr;
+  try
+  {
+    shapes = new stamboliyski::Shape *[arr_size]();
+    shapes[0] = new stamboliyski::Rectangle(one, two, three, three);
+    shapes[1] = new stamboliyski::Xquare(four, five, six);
+    shapes[2] = new stamboliyski::Rubber(six, one, six, seven, three, eig);
+  }
+  catch (const std::bad_alloc &e)
+  {
+    std::cerr << "Bad alloc";
+    stamboliyski::cleanUp(shapes, arr_size);
+    shapes = nullptr;
+    return err_code_two;
+  }
   double scale_coef = 1;
-  point_t scale_point{0, 0};
+  stamboliyski::point_t scale_point{0, 0};
   stamboliyski::printShapeInfo(shapes, arr_size);
   try
   {
@@ -134,19 +158,11 @@ int main()
   catch (const std::invalid_argument &e)
   {
     std::cerr << "Invalid arg: " << e.what() << '\n';
-    for (size_t i = 0; i < arr_size; ++i)
-    {
-      delete shapes[i];
-    }
-    delete[] shapes;
-    return 1;
+    stamboliyski::cleanUp(shapes, arr_size);
+    return err_code_one;
   }
   stamboliyski::scaleAll(shapes, arr_size, scale_point, scale_coef);
   stamboliyski::printShapeInfo(shapes, arr_size);
-  for (size_t i = 0; i < arr_size; ++i)
-  {
-    delete shapes[i];
-  }
-  delete[] shapes;
+  stamboliyski::cleanUp(shapes, arr_size);
   return 0;
 }

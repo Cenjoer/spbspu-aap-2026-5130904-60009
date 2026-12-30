@@ -1,23 +1,23 @@
 #include "xquare.hpp"
 #include <cmath>
 
-Xquare::Xquare(double side, double pos_x, double pos_y)
+stamboliyski::Xquare::Xquare(double side, double pos_x, double pos_y)
 {
   side_ = side;
   pos_x_ = pos_x;
   pos_y_ = pos_y;
 }
-double Xquare::getArea() const
+double stamboliyski::Xquare::getArea() const
 {
   return side_ * side_;
 }
-rectangle_t Xquare::getFrameRect() const
+stamboliyski::rectangle_t stamboliyski::Xquare::getFrameRect() const
 {
   const double rec_side = side_ * std::sqrt(2);
   rectangle_t rect = {rec_side, rec_side, {pos_x_, pos_y_}};
   return rect;
 }
-void Xquare::move(double x, double y, int mode)
+void stamboliyski::Xquare::move(double x, double y, int mode)
 {
   if (mode == 0)
   {
@@ -30,7 +30,7 @@ void Xquare::move(double x, double y, int mode)
     pos_y_ += y;
   }
 }
-void Xquare::scale(double scale)
+void stamboliyski::Xquare::scale(double scale)
 {
   side_ *= scale;
 }
