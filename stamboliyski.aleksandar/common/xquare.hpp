@@ -3,7 +3,7 @@
 
 #include "shape.hpp"
 
-class Xquare : public Shape
+class Xquare: public Shape
 {
 private:
   double side_;

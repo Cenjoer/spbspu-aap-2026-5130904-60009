@@ -4,7 +4,7 @@
 #include "shape.hpp"
 #include "base_types.hpp"
 
-class Rectangle : public Shape
+class Rectangle: public Shape
 {
 private:
   rectangle_t rectangle_;

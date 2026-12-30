@@ -59,7 +59,9 @@ namespace stamboliyski
         lft.x = rect.pos.x - rect.width / 2;
       }
     }
-    const rectangle_t big_rect{right.x - lft.x, top.y - bot.y, {lft.x + (right.x - lft.x) / 2, bot.y + (top.y - bot.y) / 2}};
+    const double width = right.x - lft.x;
+    const double height = top.y - bot.y;
+    const rectangle_t big_rect{width, height, {lft.x + width / 2, bot.y + height / 2}};
     std::cout << big_rect.pos.x << "\n";
     std::cout << big_rect.pos.y << "\n";
     std::cout << big_rect.height << "\n";
@@ -79,13 +81,14 @@ namespace stamboliyski
 
   void scaleAll(Shape **shapes, size_t arr_size, point_t scale_point, double scale_coef)
   {
-
     for (size_t i = 0; i < arr_size; i++)
     {
       shapes[i]->scale(scale_coef);
       const double x = shapes[i]->getFrameRect().pos.x;
       const double y = shapes[i]->getFrameRect().pos.y;
-      shapes[i]->move(scale_point.x + scale_coef * (x - scale_point.x), scale_point.y + scale_coef * (y - scale_point.y), 0);
+      const double dx = scale_point.x + scale_coef * (x - scale_point.x);
+      const double dy = scale_point.y + scale_coef * (y - scale_point.y);
+      shapes[i]->move(dx, dy, 0);
     }
   }
 }
@@ -93,7 +96,6 @@ namespace stamboliyski
 int main()
 {
   const size_t arr_size = 3;
-  // NUMBERS TO PASS THE MAGIC NUMBERS CHECKS <3
   const double one = 5;
   const double two = 7;
   const double three = 3;
@@ -103,7 +105,12 @@ int main()
   const double seven = -5;
   const double eig = -6;
   Shape **const shapes = new Shape *[arr_size]
-  { new Rectangle(one, two, three, three), new Xquare(four, five, six), new Rubber(six, one, six, seven, three, eig) };
+  {
+    new Rectangle(one, two, three, three),
+    new Xquare(four, five, six),
+    new Rubber(six, one, six, seven, three, eig)
+  };
+
   double scale_coef = 1;
   point_t scale_point{0, 0};
   stamboliyski::printShapeInfo(shapes, arr_size);

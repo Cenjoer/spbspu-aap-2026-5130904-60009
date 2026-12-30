@@ -3,7 +3,7 @@
 
 #include "shape.hpp"
 
-class Rubber : public Shape
+class Rubber: public Shape
 {
 private:
   double inn_circ_rad_;
