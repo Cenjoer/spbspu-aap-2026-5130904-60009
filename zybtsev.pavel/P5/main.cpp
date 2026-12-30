@@ -63,14 +63,7 @@ int main()
     zybtsev::Ellipse ellipse1({two, two}, three, two);
     zybtsev::Ellipse ellipse2({-three, four}, two, half);
 
-    zybtsev::Shape* shapes[] = {
-      &rectangle1,
-      &rectangle2,
-      &ring1,
-      &ring2,
-      &ellipse1,
-      &ellipse2
-    };
+    zybtsev::Shape* shapes[] = { &rectangle1, &rectangle2, &ring1, &ring2, &ellipse1, &ellipse2};
 
     const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
