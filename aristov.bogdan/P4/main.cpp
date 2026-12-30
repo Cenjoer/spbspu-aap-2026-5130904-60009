@@ -1,9 +1,17 @@
 #include <cstddef>
-#include <cstring>
 #include <iostream>
 #include <new>
 
 namespace aristov {
+  std::size_t getLength(const char * str)
+  {
+    std::size_t length = 0;
+    while (str[length] != '\0') {
+      ++length;
+    }
+    return length;
+  }
+
   char * replaceSym(char * dest, const char * src, char from, char to)
   {
     std::size_t i = 0;
@@ -54,7 +62,9 @@ namespace aristov {
           in >> std::skipws;
           return nullptr;
         }
-        std::memcpy(bigger, buf, size);
+        for (std::size_t i = 0; i < size; ++i) {
+          bigger[i] = buf[i];
+        }
         delete[] buf;
         buf = bigger;
         capacity = new_capacity;
@@ -72,29 +82,32 @@ int main()
   const char * const second_literal = "def ";
   const char from = 'c';
   const char to = 'b';
+  const int error_code = 1;
+  const char * const memory_error = "Error: not enough memory\n";
+  const char * const input_error = "Error: empty input\n";
 
   char * const input = aristov::readLine(std::cin);
   if (!input) {
-    std::cerr << "Error: not enough memory\n";
-    return 1;
+    std::cerr << memory_error;
+    return error_code;
   }
 
-  const std::size_t len1 = std::strlen(input);
+  const std::size_t len1 = aristov::getLength(input);
   if (len1 == 0 && std::cin.fail()) {
-    std::cerr << "Error: empty input\n";
+    std::cerr << input_error;
     delete[] input;
-    return 1;
+    return error_code;
   }
-  const std::size_t len2 = std::strlen(second_literal);
+  const std::size_t len2 = aristov::getLength(second_literal);
 
   char * const result10 = new (std::nothrow) char[len1 + 1];
   char * const result12 = new (std::nothrow) char[len1 + len2 + 1];
   if (!result10 || !result12) {
-    std::cerr << "Error: not enough memory\n";
+    std::cerr << memory_error;
     delete[] input;
     delete[] result10;
     delete[] result12;
-    return 1;
+    return error_code;
   }
 
   std::cout << aristov::replaceSym(result10, input, from, to) << "\n";
