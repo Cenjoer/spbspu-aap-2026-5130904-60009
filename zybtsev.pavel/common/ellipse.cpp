@@ -5,6 +5,8 @@
 
 namespace zybtsev
 {
+  constexpr double two = 2.0;
+  
   Ellipse::Ellipse(point_t pos, double a, double b):
     a_(a),
     b_(b),
@@ -25,7 +27,7 @@ namespace zybtsev
 
   rectangle_t Ellipse::getFrameRect() const
   {
-    return {2.0 * a_, 2.0 * b_, pos_};
+    return {two * a_, two * b_, pos_};
   }
 
   void Ellipse::move(point_t pos)
