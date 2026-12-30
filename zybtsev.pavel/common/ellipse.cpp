@@ -6,7 +6,6 @@
 namespace zybtsev
 {
   constexpr double two = 2.0;
-  
   Ellipse::Ellipse(point_t pos, double a, double b):
     a_(a),
     b_(b),
