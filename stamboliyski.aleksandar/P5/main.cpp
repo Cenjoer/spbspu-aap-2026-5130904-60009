@@ -104,11 +104,10 @@ int main()
   const double six = 2;
   const double seven = -5;
   const double eig = -6;
-  Shape ** const shapes = new Shape *[arr_size];
+  Shape **const shapes = new Shape *[arr_size];
   shapes[0] = new Rectangle(one, two, three, three);
   shapes[1] = new Xquare(four, five, six);
   shapes[2] = new Rubber(six, one, six, seven, three, eig);
-
 
   double scale_coef = 1;
   point_t scale_point{0, 0};
