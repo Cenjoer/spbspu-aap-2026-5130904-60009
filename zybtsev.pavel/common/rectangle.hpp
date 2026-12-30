@@ -1,11 +1,12 @@
-#ifndef RING_HPP
-#define RING_HPP
-#include "shape.hpp"
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
-class Ring: public Shape
+#include "../common/shape.hpp"
+
+class Rectangle: public Shape
 {
 public:
-  Ring(point_t pos, double outer_radius, double inner_radius);
+  Rectangle(point_t pos, double width, double height);
   double getArea() const override;
   rectangle_t getFrameRect() const override;
   void move(point_t pos) override;
@@ -13,8 +14,8 @@ public:
   void scale(double factor) override;
 
 private:
-  double outer_radius_;
-  double inner_radius_;
+  double width_;
+  double height_;
   point_t pos_;
 };
 

@@ -1,12 +1,11 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
+#ifndef ELLIPSE_HPP
+#define ELLIPSE_HPP
+#include "../common/shape.hpp"
 
-#include "shape.hpp"
-
-class Rectangle: public Shape
+class Ellipse: public Shape
 {
 public:
-  Rectangle(point_t pos, double width, double height);
+  Ellipse(point_t pos, double a, double b);
   double getArea() const override;
   rectangle_t getFrameRect() const override;
   void move(point_t pos) override;
@@ -14,8 +13,8 @@ public:
   void scale(double factor) override;
 
 private:
-  double width_;
-  double height_;
+  double a_;
+  double b_;
   point_t pos_;
 };
 

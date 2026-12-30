@@ -1,11 +1,11 @@
-#ifndef ELLIPSE_HPP
-#define ELLIPSE_HPP
-#include "shape.hpp"
+#ifndef RING_HPP
+#define RING_HPP
+#include "../common/shape.hpp"
 
-class Ellipse: public Shape
+class Ring: public Shape
 {
 public:
-  Ellipse(point_t pos, double a, double b);
+  Ring(point_t pos, double outer_radius, double inner_radius);
   double getArea() const override;
   rectangle_t getFrameRect() const override;
   void move(point_t pos) override;
@@ -13,8 +13,8 @@ public:
   void scale(double factor) override;
 
 private:
-  double a_;
-  double b_;
+  double outer_radius_;
+  double inner_radius_;
   point_t pos_;
 };
 
