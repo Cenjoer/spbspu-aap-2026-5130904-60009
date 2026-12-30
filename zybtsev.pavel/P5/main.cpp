@@ -72,7 +72,7 @@ int main()
       &ellipse2
     };
 
-    const std::size_t count = sizeof(shapes) / sizeof(shapes[zero]);
+    const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
     std::cout << "Initial shapes:\n";
 
