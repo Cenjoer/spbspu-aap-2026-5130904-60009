@@ -66,7 +66,7 @@ namespace stamboliyski
     std::cout << big_rect.width << "\n";
   }
 
-  void printShapeInfo(const Shape **shapes, size_t arr_size)
+  void printShapeInfo(Shape **shapes, size_t arr_size)
   {
     for (size_t i = 0; i < arr_size; i++)
     {
