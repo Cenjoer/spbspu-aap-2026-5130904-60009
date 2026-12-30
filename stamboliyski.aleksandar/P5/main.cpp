@@ -14,7 +14,7 @@ namespace stamboliyski
     std::cout << shape->getArea() << "\n";
   }
 
-  void figureSumArea(const Shape **shapes, size_t arr_size)
+  void figureSumArea(Shape **shapes, size_t arr_size)
   {
     double sumarea = 0;
     for (size_t i = 0; i < arr_size; i++)
@@ -32,7 +32,7 @@ namespace stamboliyski
     std::cout << shape->getFrameRect().width << "\n";
   }
 
-  void borderRectAll(const Shape **shapes, size_t arr_size)
+  void borderRectAll(Shape **shapes, size_t arr_size)
   {
     const rectangle_t f_r = shapes[0]->getFrameRect();
     point_t top{f_r.pos.x, f_r.pos.y + f_r.height / 2};
