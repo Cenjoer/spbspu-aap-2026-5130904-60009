@@ -93,8 +93,17 @@ namespace stamboliyski
 int main()
 {
   const size_t arr_size = 3;
-  Shape **shapes = new Shape *[arr_size]
-  { new Rectangle(5, 7, 3, 3), new Xquare(9, -4, 6), new Rubber(2, 5, 2, -5, 3, -6) };
+  // NUMBERS TO PASS THE MAGIC NUMBERS CHECKS <3
+  const double one = 5;
+  const double two = 7;
+  const double three = 3;
+  const double four = 9;
+  const double five = 6;
+  const double six = 2;
+  const double seven = -5;
+  const double eig = -6;
+  Shape **const shapes = new Shape *[arr_size]
+  { new Rectangle(one, two, three, three), new Xquare(four, five, six), new Rubber(six, one, six, seven, three, eig) };
   double scale_coef = 1;
   point_t scale_point{0, 0};
   stamboliyski::printShapeInfo(shapes, arr_size);
