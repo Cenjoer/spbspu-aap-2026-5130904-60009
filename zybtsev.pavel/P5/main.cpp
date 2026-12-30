@@ -2,14 +2,23 @@
 #include "../common/ellipse.hpp"
 #include "../common/ring.hpp"
 
+#include <cmath>
 #include <iostream>
 #include <stdexcept>
-#include <cmath>
 
 namespace
 {
-  const char* INVALID_INPUT = "Invalid input";
-  const char* INVALID_SCALE_FACTOR = "Invalid scale factor";
+  const char* invalid_input = "Invalid input";
+  const char* invalid_scale_factor = "Invalid scale factor";
+
+  constexpr double zero = 0.0;
+  constexpr double one = 1.0;
+  constexpr double two = 2.0;
+  constexpr double three = 3.0;
+  constexpr double four = 4.0;
+  constexpr double five = 5.0;
+  constexpr double six = 6.0;
+  constexpr double half = 1.5;
 }
 
 namespace zybtsev
@@ -25,11 +34,18 @@ namespace zybtsev
               << frame.pos.x << ", " << frame.pos.y << ")\n";
   }
 
-  void scaleShapes(Shape** shapes, std::size_t count, double factor)
+  void scaleShapes(Shape** shapes, std::size_t count,
+                   point_t point, double factor)
   {
     for (std::size_t i = 0; i < count; ++i)
     {
+      const rectangle_t frame = shapes[i]->getFrameRect();
+
+      const double newX = point.x + (frame.pos.x - point.x) * factor;
+      const double newY = point.y + (frame.pos.y - point.y) * factor;
+
       shapes[i]->scale(factor);
+      shapes[i]->move({newX, newY});
     }
   }
 }
@@ -38,14 +54,14 @@ int main()
 {
   try
   {
-    zybtsev::Rectangle rectangle1({0.0, 0.0}, 4.0, 3.0);
-    zybtsev::Rectangle rectangle2({5.0, 2.0}, 2.0, 6.0);
+    zybtsev::Rectangle rectangle1({zero, zero}, four, three);
+    zybtsev::Rectangle rectangle2({five, two}, two, six);
 
-    zybtsev::Ring ring1({-2.0, 1.0}, 4.0, 2.0);
-    zybtsev::Ring ring2({3.0, -1.0}, 3.0, 1.0);
+    zybtsev::Ring ring1({-two, one}, four, two);
+    zybtsev::Ring ring2({three, -one}, three, one);
 
-    zybtsev::Ellipse ellipse1({2.0, 2.0}, 3.0, 2.0);
-    zybtsev::Ellipse ellipse2({-3.0, 4.0}, 2.0, 1.5);
+    zybtsev::Ellipse ellipse1({two, two}, three, two);
+    zybtsev::Ellipse ellipse2({-three, four}, two, half);
 
     zybtsev::Shape* shapes[] = {
       &rectangle1,
@@ -56,37 +72,44 @@ int main()
       &ellipse2
     };
 
-    const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
+    const std::size_t count = sizeof(shapes) / sizeof(shapes[zero]);
 
     std::cout << "Initial shapes:\n";
 
     for (std::size_t i = 0; i < count; ++i)
     {
-      std::cout << "\nShape " << i + 1 << ":\n";
+      std::cout << "\nShape " << i + one << ":\n";
       zybtsev::printShape(*shapes[i]);
     }
 
-    double factor = 0.0;
+    double x = zero;
+    double y = zero;
+    double factor = zero;
 
-    std::cout << "\nEnter scale factor: ";
+    std::cout << "\nEnter scaling point and factor: ";
 
-    if (!(std::cin >> factor))
+    if (!(std::cin >> x >> y >> factor))
     {
-      throw std::invalid_argument(INVALID_INPUT);
+      throw std::invalid_argument(invalid_input);
     }
 
-    if (!std::isfinite(factor) || factor <= 0.0)
+    if (!std::isfinite(x) || !std::isfinite(y))
     {
-      throw std::invalid_argument(INVALID_SCALE_FACTOR);
+      throw std::invalid_argument(invalid_input);
     }
 
-    zybtsev::scaleShapes(shapes, count, factor);
+    if (!std::isfinite(factor) || factor <= zero)
+    {
+      throw std::invalid_argument(invalid_scale_factor);
+    }
+
+    zybtsev::scaleShapes(shapes, count, {x, y}, factor);
 
     std::cout << "\nScaled shapes:\n";
 
     for (std::size_t i = 0; i < count; ++i)
     {
-      std::cout << "\nShape " << i + 1 << ":\n";
+      std::cout << "\nShape " << i + one << ":\n";
       zybtsev::printShape(*shapes[i]);
     }
   }
