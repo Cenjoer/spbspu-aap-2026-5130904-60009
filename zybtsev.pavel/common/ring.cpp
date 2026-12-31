@@ -10,11 +10,8 @@ namespace zybtsev
     inner_radius_(inner_radius),
     pos_(pos)
   {
-    if (!std::isfinite(outer_radius_) ||
-        !std::isfinite(inner_radius_) ||
-        !std::isfinite(pos_.x) || !std::isfinite(pos_.y) ||
-        outer_radius_ <= 0.0 || inner_radius_ <= 0.0 ||
-        inner_radius_ >= outer_radius_)
+    if (!std::isfinite(outer_radius_) || !std::isfinite(inner_radius_) || !std::isfinite(pos_.x)
+        || !std::isfinite(pos_.y) || outer_radius_ <= 0.0 || inner_radius_ <= 0.0 || inner_radius_ >= outer_radius_)
     {
       throw std::invalid_argument("Invalid ring parameters");
     }
@@ -23,8 +20,7 @@ namespace zybtsev
   double Ring::getArea() const
   {
     const double pi = std::acos(-1.0);
-    return pi * (outer_radius_ * outer_radius_ -
-                 inner_radius_ * inner_radius_);
+    return pi * (outer_radius_ * outer_radius_ - inner_radius_ * inner_radius_);
   }
 
   rectangle_t Ring::getFrameRect() const
