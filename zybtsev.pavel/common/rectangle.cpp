@@ -10,9 +10,8 @@ namespace zybtsev
     height_(height),
     pos_(pos)
   {
-    if (!std::isfinite(width_) || !std::isfinite(height_) ||
-        !std::isfinite(pos_.x) || !std::isfinite(pos_.y) ||
-        width_ <= 0.0 || height_ <= 0.0)
+    if (!std::isfinite(width_) || !std::isfinite(height_) || !std::isfinite(pos_.x) || !std::isfinite(pos_.y)
+        || width_ <= 0.0 || height_ <= 0.0)
     {
       throw std::invalid_argument("Invalid rectangle parameters");
     }
