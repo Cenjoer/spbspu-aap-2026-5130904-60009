@@ -11,8 +11,8 @@ namespace zybtsev
     b_(b),
     pos_(pos)
   {
-    if (!std::isfinite(a_) || !std::isfinite(b_) || !std::isfinite(pos_.x) || !std::isfinite(pos_.y) 
-      || a_ <= 0.0 || b_ <= 0.0)
+    if (!std::isfinite(a_) || !std::isfinite(b_) || !std::isfinite(pos_.x) || !std::isfinite(pos_.y) || a_ <= 0.0
+        || b_ <= 0.0)
     {
       throw std::invalid_argument("Invalid ellipse parameters");
     }
