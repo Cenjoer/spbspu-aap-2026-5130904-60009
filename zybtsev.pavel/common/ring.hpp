@@ -5,7 +5,7 @@
 
 namespace zybtsev
 {
-  class Ring : public Shape
+  class Ring: public Shape
   {
   public:
     Ring(point_t pos, double outer_radius, double inner_radius);
